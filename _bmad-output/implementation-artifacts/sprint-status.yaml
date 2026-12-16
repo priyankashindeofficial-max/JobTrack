@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-16-2026 02:23
-last_updated: 12-16-2026 03:05
+last_updated: 12-16-2026 02:34
 project: Job_Tracker
 project_key: NOKEY
 tracking_system: file-system
