@@ -1,0 +1,20 @@
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local tool settings
+.claude/settings.local.json
+_bmad/config.user.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
