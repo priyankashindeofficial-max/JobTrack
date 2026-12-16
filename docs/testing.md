@@ -42,3 +42,9 @@ One line per acceptance criterion that needs a manual check. Later stories add t
 | NFR03: data survives a server restart | FR01+FR04, FR03 | | Not yet built |
 | NFR05: empty states and the AI error are shown clearly | NFR02/NFR05, FR09a | | Not yet built |
 | NFR06: the app starts with no `.env` file | S0, FR09a | Manual run (above) | Pass (S0) |
+
+## Known bugs
+
+| # | Bug | Found in | Status |
+|---|---|---|---|
+| | None known so far | | |
