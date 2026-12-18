@@ -12,4 +12,5 @@ urlpatterns = [
     path("tasks/", views.TaskListView.as_view(), name="task_list"),
     path("tasks/new/", views.TaskCreateView.as_view(), name="task_create"),
     path("tasks/<int:pk>/toggle/", views.task_toggle, name="task_toggle"),
+    path("analyzer/", views.analyzer_view, name="analyzer"),
 ]

@@ -22,6 +22,8 @@ DEBUG = True
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_TIMEOUT_MS = 20_000  # the SDK expects milliseconds
 
 
 INSTALLED_APPS = [

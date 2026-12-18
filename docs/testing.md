@@ -140,6 +140,19 @@ python src/manage.py test tests
 | "Add an application first" | Task form with no applications | `test_no_applications_shows_message_and_no_form` |
 | "This will also delete N related task(s)." | Delete confirmation | `test_warning_with_task_count` |
 
+### Story 2.1 · FR09a: Analyzer page and error handling (`feature/fr09a-analyzer-page`), 2026-12-18
+
+**Automated tests**: `tests/test_analyzer.py`, 12 tests, and `tests/test_pages.py` (Analyzer page and link). Full suite: **69 tests, all pass**. The AI is always mocked, and no test makes a network call.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_page_has_text_field_and_button` | A textarea for the job description and an Analyze button (FR09 AC 1, 2) | Pass |
+| `test_empty_field_shows_error_and_makes_no_call` | An empty field gives "This field is required." and the AI is not called (FR09 AC 2) | Pass |
+| `test_ai_error_shows_message_and_keeps_text` | An AI failure shows a red message, and the page keeps the pasted text (FR09 AC 8) | Pass |
+| `NoKeyTests` (3 tests) | With no key: "AI not available: set GEMINI_API_KEY in .env", a disabled form, no call on POST, and every core page returns 200 (NFR06) | Pass |
+| `AnalyzerServiceErrorTests` (6 tests) | API error, timeout, broken JSON, missing key, a value that is not a list of strings, and all-empty lists each give the right `AnalyzerError` message; the key never appears in the log (FR09 AC 8) | Pass |
+| `test_every_core_page_returns_200_with_navigation` | Now includes the Analyzer page and the Analyzer link (NFR02) | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.
