@@ -110,4 +110,12 @@ def analyzer_view(request):
             result = analyzer.analyze(form.cleaned_data["job_description"])
         except analyzer.AnalyzerError as exc:
             messages.error(request, str(exc))
-    return render(request, "jobs/analyzer.html", {"form": form, "available": available, "result": result})
+    sections = None
+    if result:
+        sections = [
+            ("Technical skills", result["skills"]),
+            ("Qualifications", result["qualifications"]),
+            ("Key responsibilities", result["responsibilities"]),
+            ("Keywords", result["keywords"]),
+        ]
+    return render(request, "jobs/analyzer.html", {"form": form, "available": available, "sections": sections})
