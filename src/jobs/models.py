@@ -1,1 +1,31 @@
+from datetime import date
+
+from django.core.exceptions import ValidationError
 from django.db import models
+
+
+def no_future_date(value):
+    if value > date.today():
+        raise ValidationError("The application date cannot be in the future.")
+
+
+class Application(models.Model):
+    class Status(models.TextChoices):
+        APPLIED = "applied", "Applied"
+        INTERVIEW = "interview", "Interview"
+        OFFER = "offer", "Offer Received"
+        REJECTED = "rejected", "Rejected"
+        WITHDRAWN = "withdrawn", "Withdrawn"
+
+    company_name = models.CharField(max_length=200)
+    job_title = models.CharField(max_length=200)
+    location = models.CharField(max_length=200)
+    application_date = models.DateField(default=date.today, validators=[no_future_date])
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.APPLIED)
+    notes = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["-application_date", "-id"]
+
+    def __str__(self):
+        return f"{self.job_title} at {self.company_name}"

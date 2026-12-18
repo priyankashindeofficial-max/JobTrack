@@ -6,4 +6,5 @@ app_name = "jobs"
 
 urlpatterns = [
     path("", views.home, name="application_list"),
+    path("applications/new/", views.ApplicationCreateView.as_view(), name="application_create"),
 ]
