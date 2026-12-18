@@ -1,11 +1,12 @@
 from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from .forms import ApplicationForm, TaskForm
+from . import analyzer
+from .forms import AnalyzerForm, ApplicationForm, TaskForm
 from .models import Application, Task
 
 
@@ -98,3 +99,15 @@ def task_toggle(request, pk):
     task.done = "done" in request.POST
     task.save(update_fields=["done"])
     return redirect("jobs:task_list")
+
+
+def analyzer_view(request):
+    available = analyzer.is_available()
+    form = AnalyzerForm(request.POST) if request.method == "POST" else AnalyzerForm()
+    result = None
+    if request.method == "POST" and available and form.is_valid():
+        try:
+            result = analyzer.analyze(form.cleaned_data["job_description"])
+        except analyzer.AnalyzerError as exc:
+            messages.error(request, str(exc))
+    return render(request, "jobs/analyzer.html", {"form": form, "available": available, "result": result})

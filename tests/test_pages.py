@@ -90,6 +90,7 @@ class CorePagesTests(TestCase):
             reverse("jobs:application_delete", args=[app.pk]),
             reverse("jobs:task_list"),
             reverse("jobs:task_create"),
+            reverse("jobs:analyzer"),
         ]
 
     def test_every_core_page_returns_200_with_navigation(self):
@@ -100,6 +101,7 @@ class CorePagesTests(TestCase):
                 self.assertTemplateUsed(response, "jobs/base.html")
                 self.assertContains(response, f'href="{reverse("jobs:application_list")}">Applications</a>')
                 self.assertContains(response, f'href="{reverse("jobs:task_list")}">Tasks</a>')
+                self.assertContains(response, f'href="{reverse("jobs:analyzer")}">Analyzer</a>')
 
     def test_every_page_has_one_heading(self):
         for url in self.urls:

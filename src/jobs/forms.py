@@ -35,3 +35,10 @@ class TaskForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Task
         fields = ["title", "application"]
+
+
+class AnalyzerForm(BootstrapFormMixin, forms.Form):
+    job_description = forms.CharField(
+        label="Job description",
+        widget=forms.Textarea(attrs={"rows": 12, "placeholder": "Paste the job description here"}),
+    )
