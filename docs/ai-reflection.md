@@ -58,6 +58,9 @@ This file records where AI output was **accepted**, **changed** or **rejected** 
   - a missing no-key check for two pages
   - a redundant guard in the task form, which was removed
 
+**Changed (key handling)**
+- When I added my Gemini key, I first pasted it into `.env.example` by mistake, and that file is committed. The AI spotted this before anything was committed, moved the key to `.env` (git-ignored), and restored `.env.example`. One real analysis then worked.
+
 **Rejected**
 - **One review finding was rejected:** that a missing package or other errors are shown as a timeout. The architecture specifies this behaviour, and the real cause is logged.
 

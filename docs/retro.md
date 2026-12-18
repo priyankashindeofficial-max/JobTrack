@@ -15,7 +15,7 @@
 - **The schedule.** The plan was to build E1 on Day 1 and E2 on Day 2. In practice, only the project setup (S0) was done by Friday afternoon, and everything else was built on the last day. That left no time for the per-story code reviews. They were replaced by one consolidated review (decision 44).
 - **Python version.** The machine's default Python (3.15) is too new for Django 5.2. The venv had to be built with Python 3.14 (decision 26).
 - **No pull requests.** Because of the time, the story branches were stacked (decision 43) and merged into `main` at the end with one merge commit per story, not through GitHub pull requests (decision 46). The history still shows one branch per story, but there is no pull-request review trail.
-- **No Gemini key.** FR09 could only be tested with mocked responses. One real call is still open (decision 45).
+- **Late Gemini key.** FR09 was built and tested with mocked responses. The free key was created only at the very end. One real call then worked first time (decision 47).
 
 *Priyanka: add your own view here, for example why Day 2 slipped and what you would plan differently.*
 
@@ -25,4 +25,3 @@
 - Editing and deleting single tasks (out of scope, decision 14).
 - Saving AI analysis results with the application they belong to (decision 17).
 - Bootstrap served locally, so the pages are styled without internet.
-- One real Gemini call recorded in `docs/testing.md` once a key is available.

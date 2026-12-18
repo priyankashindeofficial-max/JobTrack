@@ -22,7 +22,7 @@ Tests and documentation are not separate rows. Every item's definition of done i
 | 7 | FR07 | Delete an application, with a confirmation warning how many related tasks will also be deleted | 4 | 2 | Must | Done |
 | 8 | NFR02/NFR05 | UI polish: consistent layout, success and error messages, empty states | 3 | 2 | Must | Done |
 | 9 | FR09a | AI analyzer page: paste and submit a job description; clear error when there is no key or the call fails (FR09 AC 1, 2, 8; NFR06) | 4 | 3 | Bonus | Done |
-| 10 | FR09b | AI extraction of skills, qualifications, responsibilities and keywords, shown in an organized layout (FR09 AC 3–7) | 4 | 5 | Bonus | Done (tested with mocked AI; a real call needs a key, decision 45) |
+| 10 | FR09b | AI extraction of skills, qualifications, responsibilities and keywords, shown in an organized layout (FR09 AC 3–7) | 4 | 5 | Bonus | Done (tested with mocked AI, and one real Gemini call passed; decision 47) |
 | 11 | FR10 | "Follow up?" badge on applications that have been at Applied for 7 or more days (counted from the application date) | 2 | 2 | Optional | Not done: cut on 18 Dec to protect the deadline; Optional and first in the cut order (decision 42) |
 
 **Totals:** Must = 20 SP · Bonus = 8 SP · Optional = 2 SP · **All = 30 SP**

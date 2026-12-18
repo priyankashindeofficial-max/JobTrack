@@ -8,7 +8,7 @@ python src/manage.py test tests
 
 ## Summary (final, 18 Dec 2026)
 
-- **Automated tests:** 77 tests in `tests/` (`test_pages.py`, `test_applications.py`, `test_tasks.py`, `test_analyzer.py`), **all pass** with Python 3.14.10 and Django 5.2.20. The AI is always mocked, so no test needs a key or the internet.
+- **Automated tests:** 77 tests in `tests/` (`test_pages.py`, `test_applications.py`, `test_tasks.py`, `test_analyzer.py`), **all pass** with Python 3.14.10 and Django 5.2.20. The AI is always mocked, so no test needs a key or the internet. One real Gemini call was also made and passed (see Story 2.2).
 - **Manual and scripted checks:** see the acceptance checklist at the end. The checks in a real browser are marked with who did them.
 - **Delivered scope:** S0, FR01–FR08 and NFR01–NFR06 (Must), and FR09 (Bonus). FR10 (Optional) was cut (decision 42).
 
@@ -172,7 +172,13 @@ python src/manage.py test tests
 | `test_prompt_contains_job_description` | The prompt contains the job description and names the four lists | Pass |
 | `test_generate_calls_sdk_with_settings_and_schema` | The SDK client gets the key, the timeout in milliseconds, the model and the four-list JSON schema (mocked client) | Pass |
 
-**Real Gemini call:** **implemented, needs key** (decisions 18 and 45). No `GEMINI_API_KEY` was available when this was built. To check it, put a free key from Google AI Studio in `.env`, restart the server, and paste a job description on `/analyzer/`.
+**Real Gemini call (18 Dec 2026, free-tier key in `.env`, model `gemini-3.5-flash-lite`): Pass.** A sample job description ("Junior Python Developer, Kufstein…") was analyzed in 9.8 s. The result had all four lists filled correctly:
+- **Technical skills:** Python, Django, SQL, REST APIs, Git, Docker
+- **Qualifications:** Bachelor's degree in computer science or similar; 1+ year experience with Python and Django; good English skills; good German skills
+- **Key responsibilities:** build and maintain Django web applications; write automated tests; review code with the team
+- **Keywords:** agile, Scrum, Junior Python Developer, Kufstein
+
+The key was never committed: `.env` is git-ignored (decision 47).
 
 ### Consolidated AI review of Stories 1.2–2.2 (`fix/review-findings`), 2026-12-18
 
@@ -209,7 +215,7 @@ The checks that are not fully covered by the automated tests. "Scripted" means t
 | NFR03 / FR04: an application and a task are still there after the server is stopped and restarted | FR01+FR04, FR03 | Scripted: added through the real forms, server restarted, both still listed | Pass. Browser: ☐ Priyanka |
 | NFR05: empty states ("No applications yet", "No applications with this status", "No tasks yet", "Add an application first") and the AI error are clear | NFR02/NFR05, FR09a | Automated (message table under Story 1.8) | Pass |
 | NFR06: the app starts with no `.env` file, every core page works, and the analyzer says "AI not available" | S0, FR09a | `NoKeyTests` + scripted run with no `.env` | Pass |
-| FR09: one real Gemini call with a sample job description | FR09b | Needs a key | Not run: implemented, needs key (decisions 18 and 45) |
+| FR09: one real Gemini call with a sample job description | FR09b | Real call with a free-tier key (see Story 2.2) | Pass |
 
 ## Known bugs
 
