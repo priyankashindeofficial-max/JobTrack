@@ -17,4 +17,25 @@
       <button type="submit" class="btn btn-primary">Analyze</button>
     </fieldset>
   </form>
+
+  {% if sections %}
+    <div class="row row-cols-1 row-cols-md-2 g-3 mt-3">
+      {% for heading, items in sections %}
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="h5 card-title">{{ heading }}</h2>
+              {% if items %}
+                <ul class="mb-0">
+                  {% for item in items %}<li>{{ item }}</li>{% endfor %}
+                </ul>
+              {% else %}
+                <p class="text-muted mb-0">None found.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
 {% endblock %}

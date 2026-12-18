@@ -153,6 +153,21 @@ python src/manage.py test tests
 | `AnalyzerServiceErrorTests` (6 tests) | API error, timeout, broken JSON, missing key, a value that is not a list of strings, and all-empty lists each give the right `AnalyzerError` message; the key never appears in the log (FR09 AC 8) | Pass |
 | `test_every_core_page_returns_200_with_navigation` | Now includes the Analyzer page and the Analyzer link (NFR02) | Pass |
 
+### Story 2.2 · FR09b: AI extraction (`feature/fr09b-ai-extraction`), 2026-12-18
+
+**Automated tests**: `tests/test_analyzer.py` (`AnalyzerResultViewTests`, `AnalyzerServiceTests`), 6 tests. Full suite: **75 tests, all pass**. The AI is mocked, and no test makes a network call.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_four_labelled_sections_shown` | Technical skills, Qualifications, Key responsibilities and Keywords are shown with their items (FR09 AC 3–7) | Pass |
+| `test_result_not_saved` | The analysis adds no database rows (FR09 AC 7) | Pass |
+| `test_empty_section_says_none_found` | An empty section says "None found." | Pass |
+| `test_valid_json_returns_four_lists` | Valid JSON becomes the four lists, trimmed, with blank items dropped (FR09 AC 3–6) | Pass |
+| `test_prompt_contains_job_description` | The prompt contains the job description and names the four lists | Pass |
+| `test_generate_calls_sdk_with_settings_and_schema` | The SDK client gets the key, the timeout in milliseconds, the model and the four-list JSON schema (mocked client) | Pass |
+
+**Real Gemini call:** **implemented, needs key** (decisions 18 and 45). No `GEMINI_API_KEY` was available when this was built. To check it, put a free key from Google AI Studio in `.env`, restart the server, and paste a job description on `/analyzer/`.
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.
