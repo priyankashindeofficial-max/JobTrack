@@ -86,6 +86,19 @@ python src/manage.py test tests
 | `test_selected_status_stays_selected` | The chosen status stays selected after filtering (FR08) | Pass |
 | `test_no_match_message` | "No applications with this status", separate from "No applications yet" (FR08) | Pass |
 
+### Story 1.6 · FR06: Edit an application (`feature/fr06-edit-application`), 2026-12-18
+
+**Automated tests**: `tests/test_applications.py` (`EditApplicationTests`), 6 tests. Full suite: **46 tests, all pass**.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_form_prefilled` | The edit form shows the current values (FR06) | Pass |
+| `test_valid_change_saved_and_shown` | A valid change is saved and shown in the list with "… updated." (FR06) | Pass |
+| `test_empty_required_field_rejected_and_unchanged` | An empty required field is rejected and the stored record is unchanged (FR06, NFR04) | Pass |
+| `test_future_date_rejected_and_unchanged` | A future date is rejected by the same validator as FR01, and the record is unchanged (FR06, NFR04) | Pass |
+| `test_unknown_id_404` | An unknown id returns 404 (FR06) | Pass |
+| `test_list_has_edit_link` | Each row links to its edit form (FR06) | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.

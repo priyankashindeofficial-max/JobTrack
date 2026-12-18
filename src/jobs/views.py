@@ -2,7 +2,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
-from django.views.generic import CreateView, ListView
+from django.views.generic import CreateView, ListView, UpdateView
 
 from .forms import ApplicationForm, TaskForm
 from .models import Application, Task
@@ -35,6 +35,13 @@ class ApplicationCreateView(SuccessMessageMixin, CreateView):
     form_class = ApplicationForm
     success_url = reverse_lazy("jobs:application_list")
     success_message = "Application for %(job_title)s at %(company_name)s added."
+
+
+class ApplicationUpdateView(SuccessMessageMixin, UpdateView):
+    model = Application
+    form_class = ApplicationForm
+    success_url = reverse_lazy("jobs:application_list")
+    success_message = "Application for %(job_title)s at %(company_name)s updated."
 
 
 class TaskListView(ListView):

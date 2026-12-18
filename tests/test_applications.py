@@ -177,3 +177,51 @@ class StatusFilterTests(TestCase):
         response = self.client.get(self.url, {"status": "offer"})
         self.assertContains(response, "No applications with this status")
         self.assertNotContains(response, "No applications yet")
+
+
+class EditApplicationTests(TestCase):
+    def setUp(self):
+        self.app = make_app(application_date=date(2026, 12, 1))
+        self.url = reverse("jobs:application_update", args=[self.app.pk])
+
+    def test_form_prefilled(self):
+        """FR06: the edit form is pre-filled with the current values."""
+        response = self.client.get(self.url)
+        self.assertContains(response, 'value="Acme GmbH"')
+        self.assertContains(response, 'value="2026-12-01"')
+        self.assertEqual(response.context["form"].instance, self.app)
+
+    def test_valid_change_saved_and_shown(self):
+        """FR06: valid changes are stored and shown in the list with a success message."""
+        data = valid_data(application_date="2026-12-01", status="interview")
+        response = self.client.post(self.url, data, follow=True)
+        self.assertRedirects(response, reverse("jobs:application_list"))
+        self.app.refresh_from_db()
+        self.assertEqual(self.app.status, "interview")
+        self.assertContains(response, "Application for Junior Developer at Acme GmbH updated.")
+        self.assertContains(response, "<td>Interview</td>", html=True)
+
+    def test_empty_required_field_rejected_and_unchanged(self):
+        """FR06, NFR04: an empty required field is rejected and the stored record is unchanged."""
+        response = self.client.post(self.url, valid_data(company_name="", application_date="2026-12-01"))
+        self.assertFormError(response.context["form"], "company_name", "This field is required.")
+        self.app.refresh_from_db()
+        self.assertEqual(self.app.company_name, "Acme GmbH")
+
+    def test_future_date_rejected_and_unchanged(self):
+        """FR06, NFR04: a future date is rejected (same rule as FR01) and the record is unchanged."""
+        tomorrow = (date.today() + timedelta(days=1)).isoformat()
+        response = self.client.post(self.url, valid_data(application_date=tomorrow))
+        self.assertFormError(
+            response.context["form"], "application_date", "The application date cannot be in the future."
+        )
+        self.app.refresh_from_db()
+        self.assertEqual(self.app.application_date, date(2026, 12, 1))
+
+    def test_unknown_id_404(self):
+        """FR06: an unknown application id returns 404."""
+        self.assertEqual(self.client.get(reverse("jobs:application_update", args=[9999])).status_code, 404)
+
+    def test_list_has_edit_link(self):
+        """FR06: each row of the list links to its edit form."""
+        self.assertContains(self.client.get("/"), f'href="{self.url}"')
