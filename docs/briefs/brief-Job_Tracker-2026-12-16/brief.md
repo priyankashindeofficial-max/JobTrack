@@ -7,6 +7,8 @@ updated: 2026-12-16
 
 # Product Brief: JobTrack
 
+> **Scope update, 18 Dec 2026:** this planning document is kept as written on 16 Dec. Since then, FR10 (the follow-up reminder) has been cut, and the delivered scope is FR01–FR09 with NFR01–NFR06. See the [sprint change proposal](../../sprint-change-proposal.md) and [decisions.md](../../decisions.md) (42–45).
+
 ## Executive Summary
 
 JobTrack is a local, single-user web app for tracking job applications and the tasks tied to each one, with data stored in SQLite. As an optional bonus, it uses AI to pull skills, qualifications, responsibilities and keywords out of a pasted job description; the core app works without it.

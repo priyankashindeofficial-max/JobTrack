@@ -6,6 +6,12 @@ This file records the result of every story: the automated tests run and the man
 python src/manage.py test tests
 ```
 
+## Summary (final, 18 Dec 2026)
+
+- **Automated tests:** 77 tests in `tests/` (`test_pages.py`, `test_applications.py`, `test_tasks.py`, `test_analyzer.py`), **all pass** with Python 3.14.10 and Django 5.2.20. The AI is always mocked, so no test needs a key or the internet.
+- **Manual and scripted checks:** see the acceptance checklist at the end. The checks in a real browser are marked with who did them.
+- **Delivered scope:** S0, FR01–FR08 and NFR01–NFR06 (Must), and FR09 (Bonus). FR10 (Optional) was cut (decision 42).
+
 ## Test runs per story
 
 ### Story 1.1 · S0: Project setup (`feature/s0-setup`), 2026-12-16
@@ -194,20 +200,24 @@ This is a scripted run by the coding assistant: a clean export of the final bran
 
 ## Acceptance checklist
 
-One line per acceptance criterion that needs a manual check. Later stories add their rows here.
+The checks that are not fully covered by the automated tests. "Scripted" means the coding assistant ran the check against a real running server (see the end-to-end check above). "Browser" means Priyanka checked it by hand.
 
 | Criterion | Story | How checked | Result |
 |---|---|---|---|
-| NFR01: following the README, the app opens at `http://127.0.0.1:8000/` | S0 | Manual run from a fresh venv (above) | Pass (scripted); browser check pending |
-| NFR02 (partly): Bootstrap layout with a navigation bar; Applications link | S0 | `tests/test_pages.py` | Pass |
-| NFR02: navigation includes Tasks | FR03 | | Not yet built |
-| NFR02: navigation includes Analyzer; every page within one click | FR09a, NFR02/NFR05 | | Not yet built |
-| NFR03: data survives a server restart | FR01+FR04, FR03 | | Not yet built |
-| NFR05: empty states and the AI error are shown clearly | NFR02/NFR05, FR09a | | Not yet built |
-| NFR06: the app starts with no `.env` file | S0, FR09a | Manual run (above) | Pass (S0) |
+| NFR01: following the README (venv, install, migrate, runserver), the app opens at `http://127.0.0.1:8000/` | S0 | Scripted from a fresh `py -3.14` venv (S0 and the final branch) | Pass (scripted). Browser: ☐ Priyanka |
+| NFR02: Bootstrap layout; the navigation bar has Applications, Tasks and Analyzer; every page within one click | S0, FR03, FR09a, NFR02/NFR05 | `CorePagesTests` + scripted walkthrough of all pages | Pass. Browser walkthrough: ☐ Priyanka |
+| NFR03 / FR04: an application and a task are still there after the server is stopped and restarted | FR01+FR04, FR03 | Scripted: added through the real forms, server restarted, both still listed | Pass. Browser: ☐ Priyanka |
+| NFR05: empty states ("No applications yet", "No applications with this status", "No tasks yet", "Add an application first") and the AI error are clear | NFR02/NFR05, FR09a | Automated (message table under Story 1.8) | Pass |
+| NFR06: the app starts with no `.env` file, every core page works, and the analyzer says "AI not available" | S0, FR09a | `NoKeyTests` + scripted run with no `.env` | Pass |
+| FR09: one real Gemini call with a sample job description | FR09b | Needs a key | Not run: implemented, needs key (decisions 18 and 45) |
 
 ## Known bugs
 
 | # | Bug | Found in | Status |
 |---|---|---|---|
-| | None known so far | | |
+| — | No open bugs known. The 4 real issues found by the AI review were fixed (see "Consolidated AI review" above). | | |
+
+**Known limitations (by design, not bugs):**
+- The pages load Bootstrap from the jsDelivr CDN, so without internet they work but are unstyled.
+- Single tasks cannot be edited or deleted (decision 14).
+- The analyzer needs a Gemini key in `.env`. Without one it shows "AI not available" (NFR06).

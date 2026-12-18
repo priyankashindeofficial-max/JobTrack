@@ -25,7 +25,7 @@ This file breaks the [backlog](backlog.md) into stories that can be built. There
 | FR07 Delete an application | FR07 | E1 |
 | FR08 Filter by status | FR08 | E1 |
 | FR09 AI Job Description Analyzer | FR09a (AC 1, 2, 8), FR09b (AC 3–7) | E2 |
-| FR10 Follow-up reminder | FR10 | E3 |
+| FR10 Follow-up reminder | Cut on 18 Dec (decision 42) | E3 (cut) |
 | NFR01 Runs locally | S0 (README run steps) | E1 |
 | NFR02 Simple interface | S0 (navigation bar), NFR02/NFR05 | E1 |
 | NFR03 Data survives a restart | FR01+FR04 | E1 |
@@ -45,7 +45,7 @@ A job seeker can paste a job description and get its skills, qualifications, res
 
 ### E3: Follow-up reminder (Optional, 1 story, 2 SP). **Cut** (decision 42)
 
-A job seeker can see which applications have waited 7 or more days at Applied. This builds on E1's list only. It is built only if FR09 is done by about 14:00 on Day 2.
+A job seeker would see which applications have waited 7 or more days at Applied. **Not built:** cut on 18 Dec 2026 to protect the deadline ([sprint change proposal](sprint-change-proposal.md)).
 
 ## How to read a story
 
@@ -305,30 +305,9 @@ As a job seeker, I want the AI to pull the skills, qualifications, responsibilit
 
 ---
 
-## E3: Follow-up reminder (Optional)
+## E3: Follow-up reminder (Optional): cut
 
-### Story 3.1 · FR10: "Follow up?" badge
-
-> **Cut on 18 Dec 2026** (decision 42, [sprint change proposal](sprint-change-proposal.md)). Not built. The story is kept here for the next version.
-
-**Story points:** 2 · **Priority:** Optional · **Owner:** Priyanka · **Branch:** `feature/fr10-follow-up-badge`
-
-As a job seeker, I want a badge on applications that have been at Applied for a week or more, so that I remember to follow up with those companies.
-
-**Gate:** build this story only if FR09 is done by about 14:00 on Day 2 (Thu 17 Dec). It is the first item cut if behind schedule.
-
-**Acceptance criteria** (PRD FR10)
-- Given an application with status Applied and an application date 7 or more days before today, then the list shows a "Follow up?" badge on it.
-- Applications with any other status, or applied fewer than 7 days ago, show no badge.
-- No emails or pop-up notifications are sent.
-
-**Architecture notes**
-- **URL / view:** `/` named `application_list`, `ApplicationListView` (no change).
-- **Model:** a `needs_follow_up` property on `Application`: status is Applied and the application date is 7 or more days before today. It is computed, never stored, so there is no migration (decision 30).
-- **Template:** `jobs/application_list.html` shows a Bootstrap badge when `needs_follow_up` is true.
-- **Tests:** `tests/test_applications.py`. The boundary at 6 days (no badge) and 7 days (badge), a non-Applied status at 10 days (no badge), and the badge text on the list page.
-
-**Definition of done:** the definition of done above.
+Story 3.1 (FR10, the "Follow up?" badge, 2 SP) was **cut on 18 Dec 2026** (decision 42) and not built. It is listed as a candidate for the next version in [retro.md](retro.md).
 
 ---
 

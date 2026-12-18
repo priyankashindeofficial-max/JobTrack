@@ -33,6 +33,34 @@ This file records where AI output was **accepted**, **changed** or **rejected** 
 **Rejected**
 - **5 review findings were rejected:** small cosmetic issues, things already planned for later stories, and adding integrity hashes to the CDN links, which is not needed for a local app. The reasons are in the story's review log.
 
+### Scope change, Fri 18 Dec (John, bmad-agent-pm)
+
+**Accepted**
+- John proposed keeping all Must items and the AI analyzer as the one bonus, and cutting FR10. This was recorded in the [sprint change proposal](sprint-change-proposal.md) and decisions 42–45.
+
+**Changed**
+- **Merging:** the AI tried to merge the setup branch straight into `main`. That was stopped, because merging is my decision. Instead, the stories were built on stacked branches, and I open and merge the pull requests myself (decision 43).
+
+### Stories 1.2–2.2: the application, tasks and AI analyzer (18 Dec, Amelia, bmad-agent-dev)
+
+**Accepted**
+- The models, forms, views, templates and 77 tests for FR01–FR09, written test-first, one branch per story.
+- The Gemini integration in `jobs/analyzer.py`. The installed SDK (google-genai 3.10.0) was checked against the architecture before use.
+
+**Changed**
+- **Tests corrected during the build:**
+  - a message test expected `"` where the page correctly shows `&quot;`
+  - a timeout test used `httpx`, which is not installed, and was switched to Python's `TimeoutError`
+  - an apostrophe in a test result had to be compared in its HTML-escaped form
+- **After the consolidated AI review, 4 findings were fixed:**
+  - the time zone for the "no future date" rule (`Europe/Vienna` and `timezone.localdate()`)
+  - the analyzer's form messages
+  - a missing no-key check for two pages
+  - a redundant guard in the task form, which was removed
+
+**Rejected**
+- **One review finding was rejected:** that a missing package or other errors are shown as a timeout. The architecture specifies this behaviour, and the real cause is logged.
+
 ## Personal reflection
 
 *To be written by me at the end of the project. Planned topics:*

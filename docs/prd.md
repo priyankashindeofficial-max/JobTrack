@@ -95,10 +95,7 @@ JobTrack is a local, single-user Django web app for tracking job applications an
 8. If the AI call fails, times out or returns unusable output, a clear error message is shown and the page stays usable.
 - Tests use a mocked AI response, so they pass without a key.
 
-**FR10: Follow-up reminder (Optional; cut on 18 Dec 2026, decision 42)**
-- Given an application with status Applied and an application date 7 or more days before today, then the list shows a "Follow up?" badge on it.
-- Applications with any other status, or applied fewer than 7 days ago, show no badge.
-- No emails or pop-up notifications are sent.
+**FR10: Follow-up reminder (Optional): cut on 18 Dec 2026** (decision 42). Not part of the delivered scope. Its acceptance criteria are kept in the git history for a next version.
 
 ## 4. Non-functional requirements
 
@@ -117,7 +114,8 @@ JobTrack is a local, single-user Django web app for tracking job applications an
 - User accounts, login, or more than one user.
 - Deploying to a public server.
 - Editing or deleting a single task (tasks are removed only through the application cascade).
-- Status history, or tracking when a status changed (FR10 counts from the application date).
+- Status history, or tracking when a status changed.
+- The follow-up reminder (FR10), cut on 18 Dec 2026 (decision 42).
 - Saving AI analysis results.
 - Charts, statistics, CSV import or export, file uploads, mobile apps.
 

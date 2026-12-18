@@ -13,17 +13,17 @@ Tests and documentation are not separate rows. Every item's definition of done i
 
 | Rank | ID | Feature | User value (1–5) | Story points | Priority | Status |
 |---|---|---|---|---|---|---|
-| 1 | S0 | Project setup: Django project and app, Bootstrap base template with navigation, README run steps, `requirements.txt` | 2 | 2 | Must | Not started |
-| 2 | FR01+FR04 | Add a job application with required-field and date validation, saved in SQLite (covers NFR04) | 5 | 3 | Must | Not started |
-| 3 | FR02+FR05 | Organized list of all applications (newest first), shown automatically on start | 5 | 2 | Must | Not started |
-| 4 | FR03 | Tasks: add (required application dropdown, "Add an application first" when none exist), list with company, Done checkbox | 5 | 5 | Must | Not started |
-| 5 | FR08 | Filter applications by status, including an "All" option | 4 | 2 | Must | Not started |
-| 6 | FR06 | Edit an existing application | 4 | 2 | Must | Not started |
-| 7 | FR07 | Delete an application, with a confirmation warning how many related tasks will also be deleted | 4 | 2 | Must | Not started |
-| 8 | NFR02/NFR05 | UI polish: consistent layout, success and error messages, empty states | 3 | 2 | Must | Not started |
-| 9 | FR09a | AI analyzer page: paste and submit a job description; clear error when there is no key or the call fails (FR09 AC 1, 2, 8; NFR06) | 4 | 3 | Bonus | Not started |
-| 10 | FR09b | AI extraction of skills, qualifications, responsibilities and keywords, shown in an organized layout (FR09 AC 3–7) | 4 | 5 | Bonus | Not started |
-| 11 | FR10 | "Follow up?" badge on applications that have been at Applied for 7 or more days (counted from the application date) | 2 | 2 | Optional | Not started |
+| 1 | S0 | Project setup: Django project and app, Bootstrap base template with navigation, README run steps, `requirements.txt` | 2 | 2 | Must | Done |
+| 2 | FR01+FR04 | Add a job application with required-field and date validation, saved in SQLite (covers NFR04) | 5 | 3 | Must | Done |
+| 3 | FR02+FR05 | Organized list of all applications (newest first), shown automatically on start | 5 | 2 | Must | Done |
+| 4 | FR03 | Tasks: add (required application dropdown, "Add an application first" when none exist), list with company, Done checkbox | 5 | 5 | Must | Done |
+| 5 | FR08 | Filter applications by status, including an "All" option | 4 | 2 | Must | Done |
+| 6 | FR06 | Edit an existing application | 4 | 2 | Must | Done |
+| 7 | FR07 | Delete an application, with a confirmation warning how many related tasks will also be deleted | 4 | 2 | Must | Done |
+| 8 | NFR02/NFR05 | UI polish: consistent layout, success and error messages, empty states | 3 | 2 | Must | Done |
+| 9 | FR09a | AI analyzer page: paste and submit a job description; clear error when there is no key or the call fails (FR09 AC 1, 2, 8; NFR06) | 4 | 3 | Bonus | Done |
+| 10 | FR09b | AI extraction of skills, qualifications, responsibilities and keywords, shown in an organized layout (FR09 AC 3–7) | 4 | 5 | Bonus | Done (tested with mocked AI; a real call needs a key, decision 45) |
+| 11 | FR10 | "Follow up?" badge on applications that have been at Applied for 7 or more days (counted from the application date) | 2 | 2 | Optional | Not done: cut on 18 Dec to protect the deadline; Optional and first in the cut order (decision 42) |
 
 **Totals:** Must = 20 SP · Bonus = 8 SP · Optional = 2 SP · **All = 30 SP**
 

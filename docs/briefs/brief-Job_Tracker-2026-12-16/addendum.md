@@ -6,6 +6,8 @@ updated: 2026-12-16
 
 # Addendum: Detail for the PRD and Architecture
 
+> **Scope update, 18 Dec 2026:** this planning document is kept as written on 16 Dec. Since then, FR10 (the follow-up reminder) has been cut, and the delivered scope is FR01–FR09 with NFR01–NFR06. See the [sprint change proposal](../../sprint-change-proposal.md) and [decisions.md](../../decisions.md) (42–45).
+
 This file keeps the detail behind the brief: the requirements Priyanka supplied (recorded word for word, with typos fixed), the course rules, data decisions, technical constraints and the effort estimate.
 
 ## Functional Requirements
