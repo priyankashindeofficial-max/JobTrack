@@ -1,4 +1,4 @@
-# AI Reflection: JobTrack
+# Reflection: JobTrack
 
 **Student:** Priyanka Shinde (solo project)
 **AI tool used for development:** Claude Code, with the BMAD agents (decision 4)
