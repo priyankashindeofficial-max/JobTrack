@@ -32,7 +32,7 @@ python src/manage.py test tests
 
 | Check | Steps | Result |
 |---|---|---|
-| NFR01: install and run by following the README | In a clean folder with no `.env`, run `py -3.14 -m venv .venv` (Python 3.14.10), `pip install -r requirements.txt`, `python src/manage.py migrate` (all migrations OK), `python src/manage.py runserver`, then request `http://127.0.0.1:8000/` | Pass (scripted): HTTP 200, page titled "JobTrack" with the navigation bar. Run by the coding assistant. **Browser check by Priyanka: pending.** |
+| NFR01: install and run by following the README | In a clean folder with no `.env`, run `py -3.14 -m venv .venv` (Python 3.14.10), `pip install -r requirements.txt`, `python src/manage.py migrate` (all migrations OK), `python src/manage.py runserver`, then request `http://127.0.0.1:8000/` | Pass (scripted): HTTP 200, page titled "JobTrack" with the navigation bar. Run by the coding assistant. **Browser check by Priyanka: done on 18 Dec (see the acceptance checklist).** |
 | App starts with no `.env` file | The same run as above, with no `.env` present | Pass |
 
 ### Story 1.2 · FR01+FR04: Add an application (`feature/fr01-fr04-add-application`), 2026-12-18
@@ -210,9 +210,9 @@ The checks that are not fully covered by the automated tests. "Scripted" means t
 
 | Criterion | Story | How checked | Result |
 |---|---|---|---|
-| NFR01: following the README (venv, install, migrate, runserver), the app opens at `http://127.0.0.1:8000/` | S0 | Scripted from a fresh `py -3.14` venv (S0 and the final branch) | Pass (scripted). Browser: ☐ Priyanka |
-| NFR02: Bootstrap layout; the navigation bar has Applications, Tasks and Analyzer; every page within one click | S0, FR03, FR09a, NFR02/NFR05 | `CorePagesTests` + scripted walkthrough of all pages | Pass. Browser walkthrough: ☐ Priyanka |
-| NFR03 / FR04: an application and a task are still there after the server is stopped and restarted | FR01+FR04, FR03 | Scripted: added through the real forms, server restarted, both still listed | Pass. Browser: ☐ Priyanka |
+| NFR01: following the README (venv, install, migrate, runserver), the app opens at `http://127.0.0.1:8000/` | S0 | Scripted from a fresh `py -3.14` venv (S0 and the final branch) | Pass (scripted). Browser: ☑ Priyanka, 18 Dec: app opened at `http://127.0.0.1:8000/` |
+| NFR02: Bootstrap layout; the navigation bar has Applications, Tasks and Analyzer; every page within one click | S0, FR03, FR09a, NFR02/NFR05 | `CorePagesTests` + scripted walkthrough of all pages | Pass. Browser walkthrough: ☑ Priyanka, 18 Dec: Applications, Tasks and Analyzer each opened in one click |
+| NFR03 / FR04: an application and a task are still there after the server is stopped and restarted | FR01+FR04, FR03 | Scripted: added through the real forms, server restarted, both still listed | Pass. Browser: ☑ Priyanka, 18 Dec: 3 applications added (one edited), 1 task added and ticked Done; after a server restart all were still listed |
 | NFR05: empty states ("No applications yet", "No applications with this status", "No tasks yet", "Add an application first") and the AI error are clear | NFR02/NFR05, FR09a | Automated (message table under Story 1.8) | Pass |
 | NFR06: the app starts with no `.env` file, every core page works, and the analyzer says "AI not available" | S0, FR09a | `NoKeyTests` + scripted run with no `.env` | Pass |
 | FR09: one real Gemini call with a sample job description | FR09b | Real call with a free-tier key (see Story 2.2) | Pass |
