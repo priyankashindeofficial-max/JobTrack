@@ -1,0 +1,56 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-16-2026 02:23
+last_updated: 12-16-2026 02:34
+project: Job_Tracker
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+development_status:
+  epic-1: in-progress
+  1-1-s0-project-setup: review
+  1-2-fr01-fr04-add-an-application-saved-in-sqlite: backlog
+  1-3-fr02-fr05-organized-list-shown-on-start: backlog
+  1-4-fr03-tasks-linked-to-applications: backlog
+  1-5-fr08-filter-by-status: backlog
+  1-6-fr06-edit-an-application: backlog
+  1-7-fr07-delete-an-application-with-a-task-count-warning: backlog
+  1-8-nfr02-nfr05-ui-polish-messages-and-empty-states: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-fr09a-analyzer-page-and-error-handling: backlog
+  2-2-fr09b-ai-extraction-of-skills-qualifications-responsibilitie: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-fr10-follow-up-badge: backlog
+  epic-3-retrospective: optional
