@@ -1,0 +1,41 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Applications · JobTrack{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Applications</h1>
+    <a href="{% url 'jobs:application_create' %}" class="btn btn-primary">Add application</a>
+  </div>
+
+  {% if applications %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Company</th>
+            <th>Job title</th>
+            <th>Location</th>
+            <th>Application date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for application in applications %}
+            <tr>
+              <td>{{ application.company_name }}</td>
+              <td>{{ application.job_title }}</td>
+              <td>{{ application.location }}</td>
+              <td>{{ application.application_date|date:"d.m.Y" }}</td>
+              <td>{{ application.get_status_display }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">
+      No applications yet. <a href="{% url 'jobs:application_create' %}" class="alert-link">Add your first application</a>.
+    </div>
+  {% endif %}
+{% endblock %}

@@ -80,3 +80,56 @@ class AddApplicationTests(TestCase):
         """FR01: the application date defaults to today."""
         form = self.client.get(self.url).context["form"]
         self.assertEqual(form["application_date"].value(), date.today())
+
+
+def make_app(**overrides):
+    fields = {
+        "company_name": "Acme GmbH",
+        "job_title": "Junior Developer",
+        "location": "Kufstein",
+        "application_date": date.today(),
+        "status": Application.Status.APPLIED,
+    }
+    fields.update(overrides)
+    return Application.objects.create(**fields)
+
+
+class ApplicationListTests(TestCase):
+    url = reverse("jobs:application_list")
+
+    def test_table_shows_all_columns(self):
+        """FR02: the table shows company, job title, location, date and status."""
+        make_app(status=Application.Status.INTERVIEW, application_date=date(2026, 12, 1))
+        response = self.client.get(self.url)
+        for text in ["Company", "Job title", "Location", "Application date", "Status",
+                     "Acme GmbH", "Junior Developer", "Kufstein", "01.12.2026", "Interview"]:
+            self.assertContains(response, text)
+
+    def test_newest_date_first_and_ties_by_id(self):
+        """FR02: sorted with the newest application date first; equal dates newest-created first."""
+        old = make_app(company_name="Old", application_date=date(2026, 11, 1))
+        tie_a = make_app(company_name="TieA", application_date=date(2026, 12, 1))
+        tie_b = make_app(company_name="TieB", application_date=date(2026, 12, 1))
+        listed = list(self.client.get(self.url).context["applications"])
+        self.assertEqual(listed, [tie_b, tie_a, old])
+
+    def test_empty_state(self):
+        """FR02: with no applications, show "No applications yet" and a link to add one."""
+        response = self.client.get(self.url)
+        self.assertContains(response, "No applications yet")
+        self.assertContains(response, f'href="{reverse("jobs:application_create")}"')
+
+    def test_home_shows_all_saved_applications(self):
+        """FR05: the home URL lists every saved application with no extra action."""
+        for i in range(3):
+            make_app(company_name=f"Company {i}")
+        response = self.client.get("/")
+        self.assertEqual(len(response.context["applications"]), 3)
+        for i in range(3):
+            self.assertContains(response, f"Company {i}")
+
+    def test_added_application_appears_in_list(self):
+        """FR01 (list part): after adding, the new application is in the list with the success message."""
+        response = self.client.post(reverse("jobs:application_create"), valid_data(), follow=True)
+        self.assertContains(response, "added.")
+        self.assertContains(response, "<td>Acme GmbH</td>", html=True)

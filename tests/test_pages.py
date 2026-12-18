@@ -18,8 +18,8 @@ class HomePageTests(TestCase):
         self.assertEqual(self.response.status_code, 200)
 
     def test_home_uses_base_layout(self):
-        """NFR02: pages extend the shared Bootstrap base template."""
-        self.assertTemplateUsed(self.response, "jobs/home.html")
+        """NFR02: the home page extends the shared Bootstrap base template."""
+        self.assertTemplateUsed(self.response, "jobs/application_list.html")
         self.assertTemplateUsed(self.response, "jobs/base.html")
 
     def test_navbar_has_applications_link(self):
@@ -50,7 +50,7 @@ class MessagesAreaTests(TestCase):
         storage = FallbackStorage(request)
         storage.add(level, text)
         request._messages = storage
-        return render_to_string("jobs/home.html", request=request)
+        return render_to_string("jobs/base.html", request=request)
 
     def test_success_message_rendered(self):
         """NFR05: success messages appear as a green alert in the base layout."""
