@@ -14,7 +14,7 @@ This file records where AI output was **accepted**, **changed** or **rejected** 
 
 ## Log per story
 
-### Story 1.1 · S0: Project setup (2026-12-16)
+### Story 1.1 · S0: Project setup (2026-12-15 & 2026-12-16)
 
 **Accepted**
 - The Django project scaffold (`src/config`, `src/jobs`), settings, URL setup, base template with the navigation bar, and the tests in `tests/test_pages.py`. All of it follows the architecture and decisions 26–28, 37 and 39.
