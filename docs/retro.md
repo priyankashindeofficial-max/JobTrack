@@ -17,8 +17,6 @@
 - **No pull requests.** Because of the time, the story branches were stacked (decision 43) and merged into `main` at the end with one merge commit per story, not through GitHub pull requests (decision 46). The history still shows one branch per story, but there is no pull-request review trail.
 - **Late Gemini key.** FR09 was built and tested with mocked responses. The free key was created only at the very end. One real call then worked first time (decision 47).
 
-*Priyanka: add your own view here, for example why Day 2 slipped and what you would plan differently.*
-
 ## Content of the next version
 
 - **FR10:** a "Follow up?" badge for applications at Applied for 7 or more days (cut from this version, decision 42).

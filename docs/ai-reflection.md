@@ -66,7 +66,41 @@ This file records where AI output was **accepted**, **changed** or **rejected** 
 
 ## Personal reflection
 
-*To be written by me at the end of the project. Planned topics:*
-- *where the AI saved time*
-- *where its output needed checking or correcting*
-- *what I would do differently next time*
+### 1. Planning
+
+- **BMAD gives structure, but takes time.** The BMAD agents give a very structured way to build a web app, but the process is time-consuming.
+- **Clear requirements come first.** The more precise my requirements were, the more time I saved with Mary (the analyst agent), and every later step became easier. A clear scope definition and project breakdown is an absolute necessity.
+- **Clear scope cut the project time.** I sorted the requirements into Must and Should functional requirements, non-functional requirements, optional features and AI features. This reduced the overall project time drastically.
+- **How much time to give UX design depends on the users.** In my two earlier projects, a project management tool and a study tracker, I spent a lot of time on design. Design matters for first impressions, but how much time it deserves depends on whether the tool is for customers or for my own use. JobTrack is for personal use, so I spent that time with ChatGPT and Claude refining the requirements, staging the work and planning the scope instead.
+- **Decisions are recorded.** Recording each decision in decisions.md lets me explain later why the app is built the way it is.
+
+### 2. Setup
+
+- **Check versions first.** My machine's default Python 3.15 doesn't support Django 5.2, so I used Python 3.14.
+- **External services create hidden dependencies.** Bootstrap loads from a CDN, so the app needs an internet connection.
+
+### 3. Building
+
+- **One branch per story.** One branch per story, built as stacked branches, kept changes separate. The agent tried to merge the setup branch straight into `main`, but I stopped it, because merging is my decision. At the end I merged the stories into `main` in story order.
+- **Writing tests first.** This caught small details early, such as Django escaping quotes and apostrophes in HTML.
+- **Dates depend on the time zone.** The "no future date" rule needed `Europe/Vienna` to work correctly.
+- **Cutting scope mid-project is fine.** Dropping FR10 to protect the Must items kept me on schedule.
+
+### 4. Review and verification
+
+- **Not every review finding needs fixing.** I rejected 6 findings and recorded a reason for each, based on the architecture and the scope.
+- **"Pass" must be verified.** NFR01 was marked "Pass" after only a scripted check, so I changed it to "pending" until I verified it in the browser myself.
+
+### 5. AI feature and secrets
+
+- **AI features need a plan for failure.** The Gemini analyzer has to handle a missing key, timeouts and errors, and it needs an internet connection.
+- **Test with known data.** Sample job descriptions with known expected results are the best way to check the analyzer's output.
+- **My mistake with the API key.** I pasted my Gemini key into `.env.example`, which is committed to git. It was caught and moved to `.env`, which git ignores, before anything was committed. From now on, I'll check where each secret goes and run `git status` before every commit.
+
+### 6. Overall
+
+The agents speed up the work, but I stay responsible for checking the results and making the decisions.
+
+### 7. For Stage 2
+
+The CV and cover letter feature will send personal data to an AI service, so I'll decide carefully what is shared before building it.
