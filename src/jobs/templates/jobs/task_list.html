@@ -1,0 +1,45 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Tasks · JobTrack{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Tasks</h1>
+    <a href="{% url 'jobs:task_create' %}" class="btn btn-primary">Add task</a>
+  </div>
+
+  {% if tasks %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th class="text-center" style="width: 5rem">Done</th>
+            <th>Task</th>
+            <th>Company</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for task in tasks %}
+            <tr>
+              <td class="text-center">
+                <form method="post" action="{% url 'jobs:task_toggle' task.pk %}">
+                  {% csrf_token %}
+                  <input class="form-check-input" type="checkbox" name="done" aria-label="Done: {{ task.title }}"
+                         onchange="this.form.submit()"{% if task.done %} checked{% endif %}>
+                </form>
+              </td>
+              <td>
+                {% if task.done %}<s class="text-muted">{{ task.title }}</s> <span class="badge text-bg-success">Done</span>{% else %}{{ task.title }}{% endif %}
+              </td>
+              <td>{{ task.application.company_name }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">
+      No tasks yet. <a href="{% url 'jobs:task_create' %}" class="alert-link">Add a task</a>.
+    </div>
+  {% endif %}
+{% endblock %}

@@ -63,3 +63,10 @@ class MessagesAreaTests(TestCase):
         html = self.render_with_message(ERROR, "Something went wrong.")
         self.assertIn("alert-danger", html)
         self.assertIn("Something went wrong.", html)
+
+
+class NavigationTests(TestCase):
+    def test_navbar_has_tasks_link(self):
+        """NFR02: the navigation bar links to Tasks."""
+        response = self.client.get("/")
+        self.assertContains(response, f'href="{reverse("jobs:task_list")}">Tasks</a>')
