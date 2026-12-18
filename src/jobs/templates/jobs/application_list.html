@@ -50,6 +50,7 @@
               <td>{{ application.get_status_display }}</td>
               <td class="text-end text-nowrap">
                 <a href="{% url 'jobs:application_update' application.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <a href="{% url 'jobs:application_delete' application.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
               </td>
             </tr>
           {% endfor %}
