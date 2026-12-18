@@ -113,6 +113,33 @@ python src/manage.py test tests
 | `test_unknown_id_404` | An unknown id returns 404 for GET and POST (FR07) | Pass |
 | `test_list_has_delete_link` | Each row links to its delete confirmation (FR07) | Pass |
 
+### Story 1.8 · NFR02/NFR05: UI polish, messages and empty states (`feature/nfr02-nfr05-ui-polish`), 2026-12-18
+
+**Automated tests**: `tests/test_pages.py` (`CorePagesTests`, `FormErrorMessageTests`), 4 tests. Full suite: **57 tests, all pass**.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_every_core_page_returns_200_with_navigation` | All 6 core pages return 200, use `base.html` and show the Applications and Tasks links (NFR02) | Pass |
+| `test_every_page_has_one_heading` | Each page has exactly one `<h1>` (NFR02) | Pass |
+| `test_application_form_error_banner` / `test_task_form_error_banner` | An invalid form shows "Please correct the errors below." as a red alert, as well as the field errors (NFR05) | Pass |
+
+**Every user message and the test that checks it (NFR05)**
+
+| Message | Where | Test |
+|---|---|---|
+| "Application for … at … added." | Add application | `test_valid_post_saves_redirects_and_shows_message` |
+| "Application for … at … updated." | Edit application | `test_valid_change_saved_and_shown` |
+| "Application for … at … deleted." | Delete application | `test_post_deletes_application_and_tasks` |
+| "Task "…" added." | Add task | `test_valid_task_saved_and_listed` |
+| "Please correct the errors below." | Any invalid form | `test_application_form_error_banner`, `test_task_form_error_banner` |
+| "This field is required." | Field error | `test_each_required_field_empty_is_rejected`, `test_missing_title_rejected`, `test_missing_application_rejected` |
+| "The application date cannot be in the future." | Field error | `test_future_date_rejected`, `test_future_date_rejected_and_unchanged` |
+| "No applications yet" | Empty list | `ApplicationListTests.test_empty_state` |
+| "No applications with this status" | Filter with no match | `test_no_match_message` |
+| "No tasks yet" | Empty task list | `TaskListTests.test_empty_state` |
+| "Add an application first" | Task form with no applications | `test_no_applications_shows_message_and_no_form` |
+| "This will also delete N related task(s)." | Delete confirmation | `test_warning_with_task_count` |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.

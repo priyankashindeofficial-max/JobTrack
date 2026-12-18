@@ -1,8 +1,12 @@
+from datetime import date
+
 from django.contrib.messages import ERROR, SUCCESS
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.template.loader import render_to_string
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
+
+from jobs.models import Application
 
 
 class HomePageTests(TestCase):
@@ -70,3 +74,50 @@ class NavigationTests(TestCase):
         """NFR02: the navigation bar links to Tasks."""
         response = self.client.get("/")
         self.assertContains(response, f'href="{reverse("jobs:task_list")}">Tasks</a>')
+
+
+class CorePagesTests(TestCase):
+    """NFR02, NFR05: every core page loads, shares the layout and is one click from the navigation bar."""
+
+    def setUp(self):
+        app = Application.objects.create(
+            company_name="Acme GmbH", job_title="Developer", location="Kufstein", application_date=date.today()
+        )
+        self.urls = [
+            reverse("jobs:application_list"),
+            reverse("jobs:application_create"),
+            reverse("jobs:application_update", args=[app.pk]),
+            reverse("jobs:application_delete", args=[app.pk]),
+            reverse("jobs:task_list"),
+            reverse("jobs:task_create"),
+        ]
+
+    def test_every_core_page_returns_200_with_navigation(self):
+        for url in self.urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                self.assertTemplateUsed(response, "jobs/base.html")
+                self.assertContains(response, f'href="{reverse("jobs:application_list")}">Applications</a>')
+                self.assertContains(response, f'href="{reverse("jobs:task_list")}">Tasks</a>')
+
+    def test_every_page_has_one_heading(self):
+        for url in self.urls:
+            with self.subTest(url=url):
+                self.assertContains(self.client.get(url), "<h1", count=1)
+
+
+class FormErrorMessageTests(TestCase):
+    """NFR05: an invalid form shows a clear error banner as well as the field errors."""
+
+    def test_application_form_error_banner(self):
+        response = self.client.post(reverse("jobs:application_create"), {})
+        self.assertContains(response, "alert-danger")
+        self.assertContains(response, "Please correct the errors below.")
+
+    def test_task_form_error_banner(self):
+        Application.objects.create(
+            company_name="Acme GmbH", job_title="Developer", location="Kufstein", application_date=date.today()
+        )
+        response = self.client.post(reverse("jobs:task_create"), {})
+        self.assertContains(response, "Please correct the errors below.")
