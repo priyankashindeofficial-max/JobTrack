@@ -2,13 +2,14 @@ from datetime import date
 
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from jobs.models import Application, Task
 
 
 def make_app(company="Acme GmbH"):
     return Application.objects.create(
-        company_name=company, job_title="Junior Developer", location="Kufstein", application_date=date.today()
+        company_name=company, job_title="Junior Developer", location="Kufstein", application_date=timezone.localdate()
     )
 
 

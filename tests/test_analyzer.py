@@ -27,6 +27,7 @@ class AnalyzerViewTests(TestCase):
         """FR09 AC 2: an empty field gives a validation error and does not call the AI."""
         response = self.client.post(URL, {"job_description": "   "})
         self.assertFormError(response.context["form"], "job_description", "This field is required.")
+        self.assertContains(response, "Please correct the errors below.")
         mock_analyze.assert_not_called()
 
     @patch("jobs.analyzer.analyze", side_effect=analyzer.AnalyzerError("The AI analysis failed. Please try again later."))
@@ -56,10 +57,22 @@ class NoKeyTests(TestCase):
         self.assertContains(response, "AI not available")
         mock_analyze.assert_not_called()
 
+    @patch("jobs.analyzer.analyze")
+    def test_empty_post_shows_no_field_error(self, mock_analyze):
+        response = self.client.post(URL, {"job_description": ""})
+        self.assertNotContains(response, "This field is required.")
+        mock_analyze.assert_not_called()
+
     def test_core_pages_return_200(self):
-        for name in ["application_list", "application_create", "task_list", "task_create", "analyzer"]:
-            with self.subTest(page=name):
-                self.assertEqual(self.client.get(reverse(f"jobs:{name}")).status_code, 200)
+        app = Application.objects.create(
+            company_name="Acme GmbH", job_title="Developer", location="Kufstein", application_date="2026-12-01"
+        )
+        urls = [reverse(f"jobs:{name}") for name in
+                ["application_list", "application_create", "task_list", "task_create", "analyzer"]]
+        urls += [reverse("jobs:application_update", args=[app.pk]), reverse("jobs:application_delete", args=[app.pk])]
+        for url in urls:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.get(url).status_code, 200)
 
 
 @override_settings(GEMINI_API_KEY="secret-test-key")

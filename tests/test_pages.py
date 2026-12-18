@@ -5,6 +5,7 @@ from django.contrib.messages.storage.fallback import FallbackStorage
 from django.template.loader import render_to_string
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from jobs.models import Application
 
@@ -81,7 +82,7 @@ class CorePagesTests(TestCase):
 
     def setUp(self):
         app = Application.objects.create(
-            company_name="Acme GmbH", job_title="Developer", location="Kufstein", application_date=date.today()
+            company_name="Acme GmbH", job_title="Developer", location="Kufstein", application_date=timezone.localdate()
         )
         self.urls = [
             reverse("jobs:application_list"),
@@ -119,7 +120,7 @@ class FormErrorMessageTests(TestCase):
 
     def test_task_form_error_banner(self):
         Application.objects.create(
-            company_name="Acme GmbH", job_title="Developer", location="Kufstein", application_date=date.today()
+            company_name="Acme GmbH", job_title="Developer", location="Kufstein", application_date=timezone.localdate()
         )
         response = self.client.post(reverse("jobs:task_create"), {})
         self.assertContains(response, "Please correct the errors below.")
