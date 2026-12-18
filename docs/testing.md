@@ -29,6 +29,21 @@ python src/manage.py test tests
 | NFR01: install and run by following the README | In a clean folder with no `.env`, run `py -3.14 -m venv .venv` (Python 3.14.10), `pip install -r requirements.txt`, `python src/manage.py migrate` (all migrations OK), `python src/manage.py runserver`, then request `http://127.0.0.1:8000/` | Pass (scripted): HTTP 200, page titled "JobTrack" with the navigation bar. Run by the coding assistant. **Browser check by Priyanka: pending.** |
 | App starts with no `.env` file | The same run as above, with no `.env` present | Pass |
 
+### Story 1.2 · FR01+FR04: Add an application (`feature/fr01-fr04-add-application`), 2026-12-18
+
+**Automated tests**: `tests/test_applications.py` (`AddApplicationTests`), 9 tests. Full suite: **16 tests, all pass**.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_form_page_loads` | The add form returns 200 (FR01) | Pass |
+| `test_valid_post_saves_redirects_and_shows_message` | A valid POST saves the application, redirects to `/` and shows "Application for … at … added." (FR01, FR04) | Pass |
+| `test_each_required_field_empty_is_rejected` | Company, job title, location, date and status each give "This field is required." and save nothing (FR01, NFR04) | Pass |
+| `test_input_kept_on_error` | The other input is kept after an error (FR01) | Pass |
+| `test_future_date_rejected` | Tomorrow's date gives "The application date cannot be in the future." (FR01, NFR04) | Pass |
+| `test_today_is_accepted` / `test_date_defaults_to_today` | Today is valid and is the default (FR01) | Pass |
+| `test_notes_optional` | Notes may be empty (FR01) | Pass |
+| `test_status_offers_five_choices_with_applied_preselected` | Exactly Applied, Interview, Offer Received, Rejected, Withdrawn; Applied preselected (FR01) | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.
