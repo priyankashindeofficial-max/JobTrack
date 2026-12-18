@@ -44,6 +44,18 @@ python src/manage.py test tests
 | `test_notes_optional` | Notes may be empty (FR01) | Pass |
 | `test_status_offers_five_choices_with_applied_preselected` | Exactly Applied, Interview, Offer Received, Rejected, Withdrawn; Applied preselected (FR01) | Pass |
 
+### Story 1.3 · FR02+FR05: Organized list, shown on start (`feature/fr02-fr05-application-list`), 2026-12-18
+
+**Automated tests**: `tests/test_applications.py` (`ApplicationListTests`), 5 tests. Full suite: **21 tests, all pass**. `tests/test_pages.py` now checks `jobs/application_list.html`, because the S0 placeholder `home.html` was removed.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_table_shows_all_columns` | Company, job title, location, date (dd.mm.yyyy) and status are shown (FR02) | Pass |
+| `test_newest_date_first_and_ties_by_id` | Newest date first; equal dates show the newest created first (FR02) | Pass |
+| `test_empty_state` | "No applications yet" with a link to the add form (FR02) | Pass |
+| `test_home_shows_all_saved_applications` | `/` lists every saved application (FR05) | Pass |
+| `test_added_application_appears_in_list` | After adding, the new row and the success message are shown (FR01, decision 40) | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.

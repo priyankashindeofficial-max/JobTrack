@@ -1,15 +1,14 @@
 from django.contrib.messages.views import SuccessMessageMixin
-from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView
+from django.views.generic import CreateView, ListView
 
 from .forms import ApplicationForm
 from .models import Application
 
 
-def home(request):
-    # Placeholder until ApplicationListView takes over this URL name.
-    return render(request, "jobs/home.html")
+class ApplicationListView(ListView):
+    model = Application
+    context_object_name = "applications"
 
 
 class ApplicationCreateView(SuccessMessageMixin, CreateView):
