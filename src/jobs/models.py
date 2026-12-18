@@ -1,11 +1,10 @@
-from datetime import date
-
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils import timezone
 
 
 def no_future_date(value):
-    if value > date.today():
+    if value > timezone.localdate():
         raise ValidationError("The application date cannot be in the future.")
 
 
@@ -20,7 +19,7 @@ class Application(models.Model):
     company_name = models.CharField(max_length=200)
     job_title = models.CharField(max_length=200)
     location = models.CharField(max_length=200)
-    application_date = models.DateField(default=date.today, validators=[no_future_date])
+    application_date = models.DateField(default=timezone.localdate, validators=[no_future_date])
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.APPLIED)
     notes = models.TextField(blank=True)
 

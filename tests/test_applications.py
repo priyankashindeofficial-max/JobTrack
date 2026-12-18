@@ -1,7 +1,9 @@
 from datetime import date, timedelta
+from unittest.mock import patch
 
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from jobs.models import Application, Task
 
@@ -11,7 +13,7 @@ def valid_data(**overrides):
         "company_name": "Acme GmbH",
         "job_title": "Junior Developer",
         "location": "Kufstein",
-        "application_date": date.today().isoformat(),
+        "application_date": timezone.localdate().isoformat(),
         "status": "applied",
         "notes": "Referred by a friend",
     }
@@ -50,17 +52,25 @@ class AddApplicationTests(TestCase):
 
     def test_future_date_rejected(self):
         """FR01, NFR04: an application date in the future is rejected."""
-        tomorrow = (date.today() + timedelta(days=1)).isoformat()
+        tomorrow = (timezone.localdate() + timedelta(days=1)).isoformat()
         response = self.client.post(self.url, valid_data(application_date=tomorrow))
         self.assertFormError(
             response.context["form"], "application_date", "The application date cannot be in the future."
         )
         self.assertEqual(Application.objects.count(), 0)
 
+    def test_future_check_uses_local_date(self):
+        """FR01, NFR04: "today" is the local date (Europe/Vienna), not the server's UTC date."""
+        with patch("jobs.models.timezone.localdate", return_value=date(2026, 1, 1)):
+            response = self.client.post(self.url, valid_data(application_date="2026-01-02"))
+        self.assertFormError(
+            response.context["form"], "application_date", "The application date cannot be in the future."
+        )
+
     def test_today_is_accepted(self):
         """FR01: today's date is valid."""
         self.client.post(self.url, valid_data())
-        self.assertEqual(Application.objects.get().application_date, date.today())
+        self.assertEqual(Application.objects.get().application_date, timezone.localdate())
 
     def test_notes_optional(self):
         """FR01: notes may be left empty."""
@@ -79,7 +89,7 @@ class AddApplicationTests(TestCase):
     def test_date_defaults_to_today(self):
         """FR01: the application date defaults to today."""
         form = self.client.get(self.url).context["form"]
-        self.assertEqual(form["application_date"].value(), date.today())
+        self.assertEqual(form["application_date"].value(), timezone.localdate())
 
 
 def make_app(**overrides):
@@ -87,7 +97,7 @@ def make_app(**overrides):
         "company_name": "Acme GmbH",
         "job_title": "Junior Developer",
         "location": "Kufstein",
-        "application_date": date.today(),
+        "application_date": timezone.localdate(),
         "status": Application.Status.APPLIED,
     }
     fields.update(overrides)
@@ -210,7 +220,7 @@ class EditApplicationTests(TestCase):
 
     def test_future_date_rejected_and_unchanged(self):
         """FR06, NFR04: a future date is rejected (same rule as FR01) and the record is unchanged."""
-        tomorrow = (date.today() + timedelta(days=1)).isoformat()
+        tomorrow = (timezone.localdate() + timedelta(days=1)).isoformat()
         response = self.client.post(self.url, valid_data(application_date=tomorrow))
         self.assertFormError(
             response.context["form"], "application_date", "The application date cannot be in the future."

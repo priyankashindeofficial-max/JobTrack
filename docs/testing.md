@@ -168,6 +168,30 @@ python src/manage.py test tests
 
 **Real Gemini call:** **implemented, needs key** (decisions 18 and 45). No `GEMINI_API_KEY` was available when this was built. To check it, put a free key from Google AI Studio in `.env`, restart the server, and paste a job description on `/analyzer/`.
 
+### Consolidated AI review of Stories 1.2–2.2 (`fix/review-findings`), 2026-12-18
+
+One AI review of all changes since S0 (decision 44). 5 findings: 4 fixed, 1 rejected. Full suite after the fixes: **77 tests, all pass**.
+
+| # | Finding | Verdict | Action |
+|---|---|---|---|
+| 1 | `date.today()` with `TIME_ZONE = "UTC"`: on macOS or Linux, Django sets the process time zone to UTC, so around midnight a valid "today" in Austria could be rejected as a future date | Real, medium | Fixed: `TIME_ZONE = "Europe/Vienna"`; the validator and the default use `timezone.localdate()` (migration 0003); new test `test_future_check_uses_local_date` |
+| 2 | Every non-API exception (also a missing package) is shown as "did not respond in time" | Low; this matches the architecture (section 6), and the real cause is logged | Rejected |
+| 3 | With no key, an empty POST shows a field error under the disabled form; the analyzer form had no "Please correct the errors below." banner | Real, low | Fixed: with no key the form is never validated; an invalid analyzer form shows the banner; tests added |
+| 4 | The no-key test left out the edit and delete pages | Real, low | Fixed: `NoKeyTests.test_core_pages_return_200` now covers all 7 core pages |
+| 5 | The test for "no applications, POST saves nothing" did not exercise the extra guard in `TaskCreateView.post` | Real, low | Fixed by removing the redundant guard: with no applications, form validation already blocks the save, and the test checks that |
+
+### End-to-end check of the final branch, 2026-12-18
+
+This is a scripted run by the coding assistant: a clean export of the final branch, with no `.env` and a fresh `py -3.14` venv (Python 3.14.10). It ran `pip install -r requirements.txt` and `python src/manage.py migrate` (`jobs` 0001 and 0002 OK). 0003 was added afterwards by the review fixes. It then started `runserver`.
+
+| Check | Result |
+|---|---|
+| NFR01: following the README, the app opens at the server address | Pass: every page returned HTTP 200 |
+| NFR02: `/`, `/applications/new/`, `/tasks/`, `/tasks/new/` and `/analyzer/` each show the Applications, Tasks and Analyzer links | Pass |
+| FR01 / FR03 through the real forms (with CSRF): add an application, then add a task for it | Pass: redirected to the list with the success message |
+| NFR03 / FR04: stop the server, start it again, then check that the application and the task are still listed | Pass |
+| NFR06: the app starts with no `.env`, and the analyzer says "AI not available" | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.

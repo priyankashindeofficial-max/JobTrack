@@ -84,7 +84,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "UTC"
+# "Today" for the no-future-date rule is the user's local date (the course is in Austria).
+TIME_ZONE = "Europe/Vienna"
 
 USE_I18N = True
 

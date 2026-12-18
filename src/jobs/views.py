@@ -81,12 +81,6 @@ class TaskCreateView(FormErrorMessageMixin, SuccessMessageMixin, CreateView):
         self.has_applications = Application.objects.exists()
         return super().dispatch(request, *args, **kwargs)
 
-    def post(self, request, *args, **kwargs):
-        # A task always needs an application, so refuse the POST outright when there is none.
-        if not self.has_applications:
-            return self.get(request, *args, **kwargs)
-        return super().post(request, *args, **kwargs)
-
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["has_applications"] = self.has_applications
@@ -103,13 +97,17 @@ def task_toggle(request, pk):
 
 def analyzer_view(request):
     available = analyzer.is_available()
-    form = AnalyzerForm(request.POST) if request.method == "POST" else AnalyzerForm()
+    submitted = request.method == "POST" and available
+    form = AnalyzerForm(request.POST) if submitted else AnalyzerForm()
     result = None
-    if request.method == "POST" and available and form.is_valid():
-        try:
-            result = analyzer.analyze(form.cleaned_data["job_description"])
-        except analyzer.AnalyzerError as exc:
-            messages.error(request, str(exc))
+    if submitted:
+        if form.is_valid():
+            try:
+                result = analyzer.analyze(form.cleaned_data["job_description"])
+            except analyzer.AnalyzerError as exc:
+                messages.error(request, str(exc))
+        else:
+            messages.error(request, "Please correct the errors below.")
     sections = None
     if result:
         sections = [
