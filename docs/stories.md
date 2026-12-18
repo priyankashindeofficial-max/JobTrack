@@ -43,7 +43,7 @@ A job seeker can record applications, see them as an organized list, filter, edi
 
 A job seeker can paste a job description and get its skills, qualifications, responsibilities and keywords. This builds on E1's base layout only. Without a key, the page says "AI not available" and the rest of the app keeps working.
 
-### E3: Follow-up reminder (Optional, 1 story, 2 SP)
+### E3: Follow-up reminder (Optional, 1 story, 2 SP). **Cut** (decision 42)
 
 A job seeker can see which applications have waited 7 or more days at Applied. This builds on E1's list only. It is built only if FR09 is done by about 14:00 on Day 2.
 
@@ -55,7 +55,7 @@ A job seeker can see which applications have waited 7 or more days at Applied. T
 - **Definition of done (every story).** All of these must be true before the pull request is merged:
   1. Every acceptance criterion of the story passes.
   2. The story's automated Django tests are in `tests/` and pass, along with all earlier tests: `python src/manage.py test tests`.
-  3. Self-review of the pull request with `bmad-code-review` (decision 3), with its findings fixed or recorded.
+  3. Self-review of the pull request with `bmad-code-review` (decision 3), with its findings fixed or recorded. *From Story 1.2 on: one consolidated AI review before submission (decision 44).*
   4. The result is recorded in `docs/testing.md` (tests run, manual checks, pass or fail).
 
 ---
@@ -309,6 +309,8 @@ As a job seeker, I want the AI to pull the skills, qualifications, responsibilit
 
 ### Story 3.1 · FR10: "Follow up?" badge
 
+> **Cut on 18 Dec 2026** (decision 42, [sprint change proposal](sprint-change-proposal.md)). Not built. The story is kept here for the next version.
+
 **Story points:** 2 · **Priority:** Optional · **Owner:** Priyanka · **Branch:** `feature/fr10-follow-up-badge`
 
 As a job seeker, I want a badge on applications that have been at Applied for a week or more, so that I remember to follow up with those companies.
@@ -336,13 +338,15 @@ The **MVP is E1: the 8 Must stories, 20 SP** (decision 38):
 
 S0 → FR01+FR04 → FR02+FR05 → FR03 → FR08 → FR06 → FR07 → NFR02/NFR05
 
-Together they give a working local app. You can add, list, filter, edit and delete applications, add tasks to them and tick tasks off, and everything is saved in SQLite. That meets FR01–FR08 and NFR01–NFR05, and NFR06 holds because the core app contains no AI code. E2 (Bonus, 8 SP) and E3 (Optional, 2 SP) are built on top only after the MVP is merged.
+Together they give a working local app. You can add, list, filter, edit and delete applications, add tasks to them and tick tasks off, and everything is saved in SQLite. That meets FR01–FR08 and NFR01–NFR05, and NFR06 holds because the core app contains no AI code. E2 (Bonus, 8 SP) is built on top. E3 (Optional, 2 SP) was cut on 18 Dec (decision 42).
+
+**Scope change, 18 Dec 2026:** the delivered scope is E1 + E2 = 28 SP. See the [sprint change proposal](sprint-change-proposal.md).
 
 **Cut order if behind schedule** (unchanged from [backlog.md](backlog.md)): FR10, then FR09b, then FR09a, then UI polish within NFR02/NFR05. Core features, tests and documentation are never cut.
 
 ## Task division
 
-- **Solo project:** all 11 stories (30 SP) are owned and built by **Priyanka** (decision 2). There is no team split.
-- **Team rules adapted for one person:** each story still gets its own branch and pull request (decision 2). Peer review is replaced by a self-review with `bmad-code-review` before merging (decision 3).
+- **Solo project:** all stories are owned and built by **Priyanka** (decision 2): 11 planned (30 SP), 10 delivered (28 SP) after FR10 was cut. There is no team split.
+- **Team rules adapted for one person:** each story still gets its own branch and pull request (decision 2). From Story 1.2 on, the branches are stacked (decision 43). Peer review is replaced by a self-review with `bmad-code-review` before merging (decision 3).
 - **AI as a coding assistant:** Claude Code is used as the coding assistant (decision 4), with the BMAD agents for planning (John, PM), architecture (Winston) and implementation help. The AI proposes code, tests and documents; Priyanka decides, reviews and merges every change, and is responsible for the result. Decisions are recorded in [decisions.md](decisions.md).
 - **Inside the app:** the Gemini API (FR09) is a feature of the app, not a development tool (decision 25).

@@ -29,4 +29,6 @@ Tests and documentation are not separate rows. Every item's definition of done i
 
 **Splits:** FR09 was split into FR09a and FR09b because it couldn't be estimated as one item while the AI provider and key were uncertain. FR09a gives a working, testable page (and meets NFR06) even if no key is ever available.
 
+**Scope change, 18 Dec 2026:** FR10 was cut. Delivered scope is Must + Bonus = 28 SP (decision 42, [sprint change proposal](sprint-change-proposal.md)).
+
 **Cut order if behind schedule:** FR10, then FR09b, then FR09a, then UI polish within NFR02/NFR05. Core features, tests and documentation are never cut.

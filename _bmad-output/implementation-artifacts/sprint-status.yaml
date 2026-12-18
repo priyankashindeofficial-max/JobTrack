@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-16-2026 02:23
-last_updated: 12-16-2026 02:34
+last_updated: 12-18-2026 17:10
 project: Job_Tracker
 project_key: NOKEY
 tracking_system: file-system
@@ -51,6 +51,6 @@ development_status:
   2-2-fr09b-ai-extraction-of-skills-qualifications-responsibilitie: backlog
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-fr10-follow-up-badge: backlog
+  epic-3: backlog  # cut 2026-12-18 (decision 42)
+  3-1-fr10-follow-up-badge: backlog  # cut 2026-12-18 (decision 42), not built
   epic-3-retrospective: optional
