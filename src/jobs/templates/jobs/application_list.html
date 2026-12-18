@@ -37,6 +37,7 @@
             <th>Location</th>
             <th>Application date</th>
             <th>Status</th>
+            <th class="text-end">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -47,6 +48,9 @@
               <td>{{ application.location }}</td>
               <td>{{ application.application_date|date:"d.m.Y" }}</td>
               <td>{{ application.get_status_display }}</td>
+              <td class="text-end text-nowrap">
+                <a href="{% url 'jobs:application_update' application.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              </td>
             </tr>
           {% endfor %}
         </tbody>
