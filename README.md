@@ -2,6 +2,15 @@
 
 A small local web app to keep track of job applications and the tasks that go with them. Built with Django 5.2, SQLite and Bootstrap 5.3. It runs on your own computer. You don't need a server or an account.
 
+FH Kufstein course project (solo): Priyanka. The planning and test documents are in [`docs/`](docs/).
+
+## Features
+
+- **Applications:** add, list (newest first), filter by status, edit and delete. Deleting warns how many tasks go with the application.
+- **Tasks:** add a task to an application, and tick it off with the Done checkbox.
+- **Saved automatically:** everything is stored in SQLite (`src/db.sqlite3`) and shown again when you start the app.
+- **AI job description analyzer (bonus):** paste a job description to get its technical skills, qualifications, key responsibilities and keywords. This uses the Google Gemini API and needs a free key. Without a key, the rest of the app works normally and the analyzer says "AI not available".
+
 ## Requirements
 
 - Python 3.11 to 3.14. **Not 3.15**: Django 5.2 does not support it.
@@ -22,10 +31,24 @@ python src/manage.py runserver       # open http://127.0.0.1:8000/
 python src/manage.py test tests      # run the automated tests
 ```
 
-The `.env` file is optional. The app starts without it. Only the AI analyzer needs `GEMINI_API_KEY`.
+The `.env` file is optional. The app starts without it. Only the AI analyzer needs `GEMINI_API_KEY`, which you can get free from Google AI Studio. Restart the server after you change `.env`.
 
 ## Project layout
 
 - `src/`: the application (`manage.py`, the `config` project, the `jobs` app)
-- `tests/`: automated tests
-- `docs/`: planning documents and the test record ([docs/testing.md](docs/testing.md))
+- `tests/`: automated tests (77, all passing)
+- `docs/`: course deliverables
+
+## Documents
+
+| Document | Content |
+|---|---|
+| [docs/backlog.md](docs/backlog.md) | Features with value, story points, rank and final status |
+| [docs/architecture.md](docs/architecture.md) | Framework and storage choice, component diagram |
+| [docs/stories.md](docs/stories.md) | Stories, acceptance criteria and task division |
+| [docs/testing.md](docs/testing.md) | Test results, acceptance checklist and known bugs |
+| [docs/retro.md](docs/retro.md) | Retrospective |
+| [docs/decisions.md](docs/decisions.md) | Decision log |
+| [docs/ai-reflection.md](docs/ai-reflection.md) | Where AI output was accepted, changed or rejected |
+| [docs/prd.md](docs/prd.md), [docs/briefs/](docs/briefs/) | Optional: lean PRD and product brief |
+| [docs/sprint-change-proposal.md](docs/sprint-change-proposal.md) | Scope change on 18 Dec (FR10 cut) |
