@@ -1,0 +1,16 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Delete application · JobTrack{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">Delete application</h1>
+  <p>Do you really want to delete the application for <strong>{{ object.job_title }}</strong> at <strong>{{ object.company_name }}</strong>?</p>
+  {% if task_count %}
+    <div class="alert alert-warning">This will also delete {{ task_count }} related task(s).</div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'jobs:application_list' %}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+{% endblock %}

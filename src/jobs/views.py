@@ -2,7 +2,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
-from django.views.generic import CreateView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from .forms import ApplicationForm, TaskForm
 from .models import Application, Task
@@ -42,6 +42,20 @@ class ApplicationUpdateView(SuccessMessageMixin, UpdateView):
     form_class = ApplicationForm
     success_url = reverse_lazy("jobs:application_list")
     success_message = "Application for %(job_title)s at %(company_name)s updated."
+
+
+class ApplicationDeleteView(SuccessMessageMixin, DeleteView):
+    model = Application
+    success_url = reverse_lazy("jobs:application_list")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["task_count"] = self.object.tasks.count()
+        return context
+
+    def get_success_message(self, cleaned_data):
+        # The delete form has no fields, so the message comes from the deleted object.
+        return f"Application for {self.object.job_title} at {self.object.company_name} deleted."
 
 
 class TaskListView(ListView):

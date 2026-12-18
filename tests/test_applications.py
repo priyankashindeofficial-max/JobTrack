@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from django.test import TestCase
 from django.urls import reverse
 
-from jobs.models import Application
+from jobs.models import Application, Task
 
 
 def valid_data(**overrides):
@@ -224,4 +224,55 @@ class EditApplicationTests(TestCase):
 
     def test_list_has_edit_link(self):
         """FR06: each row of the list links to its edit form."""
+        self.assertContains(self.client.get("/"), f'href="{self.url}"')
+
+
+class DeleteApplicationTests(TestCase):
+    def setUp(self):
+        self.app = make_app()
+        self.url = reverse("jobs:application_delete", args=[self.app.pk])
+
+    def add_tasks(self, n):
+        for i in range(n):
+            Task.objects.create(title=f"Task {i}", application=self.app)
+
+    def test_get_shows_confirmation_and_deletes_nothing(self):
+        """FR07: choosing delete shows a confirmation page; nothing is deleted yet."""
+        response = self.client.get(self.url)
+        self.assertContains(response, "Delete application")
+        self.assertContains(response, "Acme GmbH")
+        self.assertTrue(Application.objects.filter(pk=self.app.pk).exists())
+
+    def test_warning_with_task_count(self):
+        """FR07: with N tasks, the confirmation says "This will also delete N related task(s).\""""
+        self.add_tasks(2)
+        response = self.client.get(self.url)
+        self.assertContains(response, "This will also delete 2 related task(s).")
+        self.assertEqual(response.context["task_count"], 2)
+
+    def test_no_warning_without_tasks(self):
+        """FR07: with no tasks, no task warning is shown."""
+        self.assertNotContains(self.client.get(self.url), "related task(s)")
+
+    def test_post_deletes_application_and_tasks(self):
+        """FR07: confirming deletes the application and all its tasks, with a success message."""
+        self.add_tasks(2)
+        response = self.client.post(self.url, follow=True)
+        self.assertRedirects(response, reverse("jobs:application_list"))
+        self.assertEqual(Application.objects.count(), 0)
+        self.assertEqual(Task.objects.count(), 0)
+        self.assertContains(response, "Application for Junior Developer at Acme GmbH deleted.")
+
+    def test_cancel_is_a_link_back_to_list(self):
+        """FR07: cancel is a plain link to the list, so it cannot delete anything."""
+        response = self.client.get(self.url)
+        self.assertContains(response, f'<a href="{reverse("jobs:application_list")}" class="btn btn-outline-secondary">Cancel</a>', html=True)
+
+    def test_unknown_id_404(self):
+        """FR07: an unknown application id returns 404."""
+        self.assertEqual(self.client.get(reverse("jobs:application_delete", args=[9999])).status_code, 404)
+        self.assertEqual(self.client.post(reverse("jobs:application_delete", args=[9999])).status_code, 404)
+
+    def test_list_has_delete_link(self):
+        """FR07: each row of the list links to its delete confirmation."""
         self.assertContains(self.client.get("/"), f'href="{self.url}"')

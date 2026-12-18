@@ -99,6 +99,20 @@ python src/manage.py test tests
 | `test_unknown_id_404` | An unknown id returns 404 (FR06) | Pass |
 | `test_list_has_edit_link` | Each row links to its edit form (FR06) | Pass |
 
+### Story 1.7 · FR07: Delete an application (`feature/fr07-delete-application`), 2026-12-18
+
+**Automated tests**: `tests/test_applications.py` (`DeleteApplicationTests`), 7 tests. Full suite: **53 tests, all pass**.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_get_shows_confirmation_and_deletes_nothing` | Delete first shows a confirmation page; a GET deletes nothing (FR07) | Pass |
+| `test_warning_with_task_count` | With 2 tasks: "This will also delete 2 related task(s)." (FR07) | Pass |
+| `test_no_warning_without_tasks` | With 0 tasks there is no task warning (FR07) | Pass |
+| `test_post_deletes_application_and_tasks` | Confirming deletes the application and its tasks (cascade) and shows "… deleted." (FR07) | Pass |
+| `test_cancel_is_a_link_back_to_list` | Cancel is a link to the list, so it cannot delete (FR07) | Pass |
+| `test_unknown_id_404` | An unknown id returns 404 for GET and POST (FR07) | Pass |
+| `test_list_has_delete_link` | Each row links to its delete confirmation (FR07) | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.
