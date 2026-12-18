@@ -51,7 +51,7 @@ A job seeker would see which applications have waited 7 or more days at Applied.
 
 - **ID** is the backlog ID. **Story points** and **Priority** are copied from [backlog.md](backlog.md) and never change.
 - **Acceptance criteria** are copied word for word from [prd.md](prd.md). Where the PRD writes a criterion as a plain bullet or a numbered item, it is kept that way rather than rewritten.
-- **One story = one branch = one pull request** (decision 2). Branch from `main`, merge back to `main`.
+- **One story = one branch = one pull request** (decision 2). Branch from `main`, merge back to `main`. *As delivered: one branch per story, merged with its own merge commit instead of a GitHub pull request (decision 46).*
 - **Definition of done (every story).** All of these must be true before the pull request is merged:
   1. Every acceptance criterion of the story passes.
   2. The story's automated Django tests are in `tests/` and pass, along with all earlier tests: `python src/manage.py test tests`.

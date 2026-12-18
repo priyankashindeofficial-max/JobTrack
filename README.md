@@ -17,7 +17,7 @@ JobTrack is my own version of the Notes & Todos app (decision 1): applications c
 | Store data persistently (database) | SQLite through Django models and migrations | Restart check in [testing.md](docs/testing.md) (NFR03) |
 | Show saved entries automatically on start | The home page `/` is the application list | `test_home_shows_all_saved_applications` (FR05) |
 | **Bonus:** AI (an LLM) in the app | Job description analyzer (Google Gemini) at `/analyzer/` | `tests/test_analyzer.py` (AI mocked) |
-| BMAD planning and one branch per story | Planning documents in `docs/`, one branch and pull request per story | Git history, [stories.md](docs/stories.md) |
+| BMAD planning and one branch per story | Planning documents in `docs/`; one branch per story, merged into `main` with its own merge commit (decision 46) | Git history, [stories.md](docs/stories.md) |
 
 ## Features
 

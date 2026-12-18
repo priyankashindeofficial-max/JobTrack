@@ -223,5 +223,5 @@ python src/manage.py test tests      # run the automated tests
 - **Authentication and multiple users:** out of scope.
 - **Editing or deleting single tasks, and saving AI results:** out of scope (decisions 14 and 17).
 - **Pagination of the lists:** not needed for one user's data. Revisit if a list ever passes about 100 rows.
-- **Continuous integration:** not required by the course. The tests run locally before each pull request.
+- **Continuous integration:** not required by the course. The tests run locally before each merge.
 - **Retries or rate limiting for Gemini:** one attempt per click. The error message tells the user to try again.

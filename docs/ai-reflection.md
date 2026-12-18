@@ -1,6 +1,6 @@
 # AI Reflection: JobTrack
 
-**Student:** Priyanka (solo project)
+**Student:** Priyanka Shinde (solo project)
 **AI tool used for development:** Claude Code, with the BMAD agents (decision 4)
 
 This file records where AI output was **accepted**, **changed** or **rejected** while building JobTrack. Entries are added story by story. The personal reflection at the end is written by me.
@@ -8,8 +8,8 @@ This file records where AI output was **accepted**, **changed** or **rejected** 
 ## How AI was used
 
 - **Planning:** BMAD agents drafted the brief, PRD, backlog, architecture and stories: John (PM), Winston (architect) and Mary (analyst). I made every decision, and each one is recorded in [decisions.md](decisions.md).
-- **Implementation:** Amelia (the BMAD developer agent) proposed code and tests for each story, test-first. Each story is on its own branch and pull request.
-- **Review:** an AI reviewer checks each story's changes. I decide which findings to fix (decision 3).
+- **Implementation:** Amelia (the BMAD developer agent) proposed code and tests for each story, test-first. Each story is on its own branch, merged into `main` with its own merge commit (decision 46).
+- **Review:** an AI reviewer checked S0 on its own, and Stories 1.2–2.2 together in one consolidated review (decisions 3 and 44). I decided which findings to fix.
 - **Inside the app:** the Gemini API is a feature of the app (FR09), not a development tool (decision 25).
 
 ## Log per story
