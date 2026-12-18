@@ -1,0 +1,20 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Add task · JobTrack{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">Add task</h1>
+  {% if has_applications %}
+    <form method="post" novalidate class="col-lg-6">
+      {% csrf_token %}
+      {% include "jobs/includes/form_fields.html" %}
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="{% url 'jobs:task_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+  {% else %}
+    <div class="alert alert-warning">
+      Add an application first. Every task belongs to an application.
+      <a href="{% url 'jobs:application_create' %}" class="alert-link">Add an application</a>.
+    </div>
+  {% endif %}
+{% endblock %}

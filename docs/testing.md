@@ -56,6 +56,24 @@ python src/manage.py test tests
 | `test_home_shows_all_saved_applications` | `/` lists every saved application (FR05) | Pass |
 | `test_added_application_appears_in_list` | After adding, the new row and the success message are shown (FR01, decision 40) | Pass |
 
+### Story 1.4 · FR03: Tasks linked to applications (`feature/fr03-tasks`), 2026-12-18
+
+**Automated tests**: `tests/test_tasks.py`, 12 tests, and `tests/test_pages.py` (Tasks link). Full suite: **34 tests, all pass**.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_valid_task_saved_and_listed` | A task with a title and application is saved, listed, and "Task "…" added." is shown (FR03) | Pass |
+| `test_no_applications_shows_message_and_no_form` | No applications: "Add an application first" with a link, and no form (FR03) | Pass |
+| `test_no_applications_post_saves_nothing` | No applications: a POST saves nothing (FR03) | Pass |
+| `test_missing_title_rejected` / `test_missing_application_rejected` | Each required field gives "This field is required." and saves nothing (FR03, NFR04) | Pass |
+| `test_application_dropdown_lists_applications` | The application is a dropdown of existing applications (FR03) | Pass |
+| `test_list_shows_title_company_and_checkbox` | The list shows the title, company and Done checkbox (FR03) | Pass |
+| `test_empty_state` | "No tasks yet" with a link to add one (NFR05) | Pass |
+| `test_tick_marks_done` / `test_untick_marks_not_done` | Ticking saves done and shows it checked; unticking saves not done (FR03) | Pass |
+| `test_get_changes_nothing` | A GET to the toggle URL returns 405 and changes nothing (FR03) | Pass |
+| `test_unknown_task_404` | An unknown task returns 404 (FR03) | Pass |
+| `test_navbar_has_tasks_link` | The navigation bar links to Tasks (NFR02) | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.

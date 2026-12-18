@@ -29,3 +29,15 @@ class Application(models.Model):
 
     def __str__(self):
         return f"{self.job_title} at {self.company_name}"
+
+
+class Task(models.Model):
+    title = models.CharField(max_length=200)
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="tasks")
+    done = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["done", "-id"]
+
+    def __str__(self):
+        return self.title

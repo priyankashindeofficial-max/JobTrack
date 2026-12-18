@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Application
+from .models import Application, Task
 
 
 class BootstrapFormMixin:
@@ -29,3 +29,9 @@ class ApplicationForm(BootstrapFormMixin, forms.ModelForm):
             "application_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
             "notes": forms.Textarea(attrs={"rows": 3}),
         }
+
+
+class TaskForm(BootstrapFormMixin, forms.ModelForm):
+    class Meta:
+        model = Task
+        fields = ["title", "application"]

@@ -16,12 +16,24 @@
       </button>
       <div class="collapse navbar-collapse" id="main-nav">
         <ul class="navbar-nav">
-          {% url 'jobs:application_list' as applications_url %}
-          <li class="nav-item">
-            <a class="nav-link{% if request.path == applications_url %} active{% endif %}"
-               {% if request.path == applications_url %}aria-current="page"{% endif %}
-               href="{{ applications_url }}">Applications</a>
-          </li>
+          {% with section=request.resolver_match.url_name|default:"" %}
+            {% url 'jobs:application_list' as applications_url %}
+            <li class="nav-item">
+              {% if section|slice:":11" == "application" %}
+                <a class="nav-link active" aria-current="page" href="{{ applications_url }}">Applications</a>
+              {% else %}
+                <a class="nav-link" href="{{ applications_url }}">Applications</a>
+              {% endif %}
+            </li>
+            {% url 'jobs:task_list' as tasks_url %}
+            <li class="nav-item">
+              {% if section|slice:":4" == "task" %}
+                <a class="nav-link active" aria-current="page" href="{{ tasks_url }}">Tasks</a>
+              {% else %}
+                <a class="nav-link" href="{{ tasks_url }}">Tasks</a>
+              {% endif %}
+            </li>
+          {% endwith %}
         </ul>
       </div>
     </div>
