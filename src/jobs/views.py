@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
@@ -6,6 +7,12 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from .forms import ApplicationForm, TaskForm
 from .models import Application, Task
+
+
+class FormErrorMessageMixin:
+    def form_invalid(self, form):
+        messages.error(self.request, "Please correct the errors below.")
+        return super().form_invalid(form)
 
 
 class ApplicationListView(ListView):
@@ -30,14 +37,14 @@ class ApplicationListView(ListView):
         return context
 
 
-class ApplicationCreateView(SuccessMessageMixin, CreateView):
+class ApplicationCreateView(FormErrorMessageMixin, SuccessMessageMixin, CreateView):
     model = Application
     form_class = ApplicationForm
     success_url = reverse_lazy("jobs:application_list")
     success_message = "Application for %(job_title)s at %(company_name)s added."
 
 
-class ApplicationUpdateView(SuccessMessageMixin, UpdateView):
+class ApplicationUpdateView(FormErrorMessageMixin, SuccessMessageMixin, UpdateView):
     model = Application
     form_class = ApplicationForm
     success_url = reverse_lazy("jobs:application_list")
@@ -63,7 +70,7 @@ class TaskListView(ListView):
     context_object_name = "tasks"
 
 
-class TaskCreateView(SuccessMessageMixin, CreateView):
+class TaskCreateView(FormErrorMessageMixin, SuccessMessageMixin, CreateView):
     model = Task
     form_class = TaskForm
     success_url = reverse_lazy("jobs:task_list")
