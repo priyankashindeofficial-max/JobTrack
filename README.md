@@ -2,7 +2,7 @@
 
 A small local web app to keep track of job applications and the tasks that go with them. Built with Django 5.2, SQLite and Bootstrap 5.3. It runs on your own computer. You don't need a server or an account.
 
-**Course:** FH Kufstein, *Notes & Todos* team project with the BMAD method. **Team:** Priyanka (solo project, decision 2).
+**Course:** FH Kufstein, *Notes & Todos* team project with the BMAD method. **Team:** Priyanka Shinde (solo project, decision 2).
 
 JobTrack is my own version of the Notes & Todos app (decision 1): applications carry the notes, and tasks are the todos.
 
