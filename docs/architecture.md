@@ -61,7 +61,7 @@ Job Application Tool/          # repo root: run every command from here
 │  └─ db.sqlite3               # created by migrate; git-ignored
 ├─ tests/                      # all automated tests (course rule)
 │  ├─ __init__.py              # required for test discovery
-│  ├─ test_applications.py     # FR01, FR02, FR05, FR06, FR07, FR08, FR10
+│  ├─ test_applications.py     # FR01, FR02, FR05, FR06, FR07, FR08
 │  ├─ test_tasks.py            # FR03
 │  ├─ test_analyzer.py         # FR09, NFR06
 │  └─ test_pages.py            # NFR02 navigation, NFR06 "core pages return 200 with no key"
@@ -101,12 +101,11 @@ erDiagram
 | Field | Django field | Rule |
 |---|---|---|
 | `company_name`, `job_title`, `location` | `CharField(max_length=200)` | Required |
-| `application_date` | `DateField(default=date.today, validators=[no_future_date])` | The validator is on the model field, so the add form (FR01) and the edit form (FR06) share it |
+| `application_date` | `DateField(default=timezone.localdate, validators=[no_future_date])` | The validator is on the model field, so the add form (FR01) and the edit form (FR06) share it. "Today" is the local date in `TIME_ZONE = "Europe/Vienna"`. |
 | `status` | `CharField(max_length=20, choices=Status.choices, default=Status.APPLIED)` | `Status` is a `TextChoices` with values `applied`, `interview`, `offer`, `rejected`, `withdrawn` and the labels from the PRD |
 | `notes` | `TextField(blank=True)` | Optional |
 
 - `Meta.ordering = ["-application_date", "-id"]` (FR02: newest first, with a stable order on equal dates).
-- `needs_follow_up` is a property: status is Applied and the application date is 7 or more days before today (FR10). It is computed, never stored.
 
 **Task**
 
@@ -125,7 +124,7 @@ Every route is in `jobs/urls.py` with `app_name = "jobs"`. Templates use `{% url
 
 | URL | Name | View | Methods | FR / NFR |
 |---|---|---|---|---|
-| `/` | `application_list` | `ApplicationListView` (ListView) | GET; `?status=<value>` filters, a missing or unknown value means All | FR02, FR05, FR08, FR10 |
+| `/` | `application_list` | `ApplicationListView` (ListView) | GET; `?status=<value>` filters, a missing or unknown value means All | FR02, FR05, FR08 |
 | `/applications/new/` | `application_create` | `ApplicationCreateView` (CreateView) | GET, POST | FR01, FR04, NFR04 |
 | `/applications/<int:pk>/edit/` | `application_update` | `ApplicationUpdateView` (UpdateView) | GET, POST | FR06 |
 | `/applications/<int:pk>/delete/` | `application_delete` | `ApplicationDeleteView` (DeleteView) | GET shows the confirmation with `task_count`; POST deletes | FR07 |
@@ -179,7 +178,7 @@ The exception is logged with `logging.getLogger(__name__).exception(...)`, and t
 
 - **Framework:** Django's `django.test.TestCase` and test `Client`, run with `python src/manage.py test tests`. Each test gets a fresh test database, so the real `db.sqlite3` is never touched.
 - **Layout:** one file per area (section 3). Test names say what they check, and their docstrings cite the FR or NFR ID (for example `test_future_date_rejected  # FR01, NFR04`).
-- **Coverage per story:** model and form validation (required fields, future date), view status codes, redirects, messages and empty states, filtering, the cascade delete and its task count, the Done toggle (and that a GET to it does not change data), and the FR10 badge boundary at 6 and 7 days.
+- **Coverage per story:** model and form validation (required fields, future date), view status codes, redirects, messages and empty states, filtering, the cascade delete and its task count, and the Done toggle (and that a GET to it does not change data).
 - **AI is always mocked. No test makes a network call.**
   - View tests patch `jobs.analyzer.analyze` with `unittest.mock.patch`, returning a fixed dict or raising `AnalyzerError`. Views call `analyzer.analyze(...)` through the module (`from jobs import analyzer`) so this patch target works.
   - Service tests patch `jobs.analyzer._generate`, returning fixed JSON text: valid JSON, broken JSON, missing keys, all-empty lists. They also make it raise an `APIError` or a timeout, to test the error mapping.
@@ -195,6 +194,7 @@ The exception is logged with `logging.getLogger(__name__).exception(...)`, and t
 | Loading | `settings.py` calls `load_dotenv(BASE_DIR.parent / ".env")` (`python-dotenv`), then `GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")`. |
 | `SECRET_KEY` | `os.environ.get("DJANGO_SECRET_KEY", "<dev-only insecure default>")`. A local-only app, so a dev default is acceptable. |
 | `DEBUG` / hosts | `DEBUG = True`, `ALLOWED_HOSTS = ["127.0.0.1", "localhost"]`. Local only (NFR01). |
+| Time zone | `TIME_ZONE = "Europe/Vienna"`, so the "no future date" rule uses the user's local date on every operating system. |
 | Never committed | `.env`, `.venv/`, `db.sqlite3`, `__pycache__/` (all already in `.gitignore`). |
 
 **`requirements.txt`** (pinned):

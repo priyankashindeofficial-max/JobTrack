@@ -21,7 +21,7 @@
 
 ## Content of the next version
 
-- **FR10:** a "Follow up?" badge for applications at Applied for 7 or more days. The story is ready in [stories.md](stories.md).
+- **FR10:** a "Follow up?" badge for applications at Applied for 7 or more days (cut from this version, decision 42).
 - Editing and deleting single tasks (out of scope, decision 14).
 - Saving AI analysis results with the application they belong to (decision 17).
 - Bootstrap served locally, so the pages are styled without internet.
