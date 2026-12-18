@@ -8,6 +8,25 @@
     <a href="{% url 'jobs:application_create' %}" class="btn btn-primary">Add application</a>
   </div>
 
+  {% if has_any_application %}
+    <form method="get" class="row g-2 align-items-center mb-3">
+      <div class="col-auto">
+        <label for="status-filter" class="col-form-label">Status</label>
+      </div>
+      <div class="col-auto">
+        <select name="status" id="status-filter" class="form-select">
+          <option value="">All</option>
+          {% for value, label in status_choices %}
+            <option value="{{ value }}"{% if value == selected_status %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+      </div>
+    </form>
+  {% endif %}
+
   {% if applications %}
     <div class="table-responsive">
       <table class="table table-hover align-middle">
@@ -32,6 +51,10 @@
           {% endfor %}
         </tbody>
       </table>
+    </div>
+  {% elif has_any_application %}
+    <div class="alert alert-info">
+      No applications with this status. <a href="{% url 'jobs:application_list' %}" class="alert-link">Show all</a>.
     </div>
   {% else %}
     <div class="alert alert-info">

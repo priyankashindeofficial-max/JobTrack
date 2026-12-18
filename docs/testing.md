@@ -74,6 +74,18 @@ python src/manage.py test tests
 | `test_unknown_task_404` | An unknown task returns 404 (FR03) | Pass |
 | `test_navbar_has_tasks_link` | The navigation bar links to Tasks (NFR02) | Pass |
 
+### Story 1.5 · FR08: Filter by status (`feature/fr08-status-filter`), 2026-12-18
+
+**Automated tests**: `tests/test_applications.py` (`StatusFilterTests`), 6 tests. Full suite: **40 tests, all pass**.
+
+| Test | Checks | Result |
+|---|---|---|
+| `test_filter_offers_all_plus_five_statuses` | The filter offers "All" plus the five statuses (FR08) | Pass |
+| `test_each_status_filters` | Each status shows only matching applications (FR08) | Pass |
+| `test_all_shows_everything` / `test_unknown_value_shows_everything` | "All", or an unknown value, shows every application (FR08) | Pass |
+| `test_selected_status_stays_selected` | The chosen status stays selected after filtering (FR08) | Pass |
+| `test_no_match_message` | "No applications with this status", separate from "No applications yet" (FR08) | Pass |
+
 ## Acceptance checklist
 
 One line per acceptance criterion that needs a manual check. Later stories add their rows here.

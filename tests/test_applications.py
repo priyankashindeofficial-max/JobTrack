@@ -133,3 +133,47 @@ class ApplicationListTests(TestCase):
         response = self.client.post(reverse("jobs:application_create"), valid_data(), follow=True)
         self.assertContains(response, "added.")
         self.assertContains(response, "<td>Acme GmbH</td>", html=True)
+
+
+class StatusFilterTests(TestCase):
+    url = reverse("jobs:application_list")
+
+    def setUp(self):
+        for status in Application.Status:
+            make_app(company_name=f"Company {status.label}", status=status)
+
+    def test_filter_offers_all_plus_five_statuses(self):
+        """FR08: the filter offers "All" plus the five statuses."""
+        response = self.client.get(self.url)
+        self.assertContains(response, '<option value="">All</option>', html=True)
+        for status in Application.Status:
+            self.assertContains(response, f'<option value="{status.value}">{status.label}</option>', html=True)
+
+    def test_each_status_filters(self):
+        """FR08: choosing a status shows only applications with that status."""
+        for status in Application.Status:
+            with self.subTest(status=status.value):
+                listed = self.client.get(self.url, {"status": status.value}).context["applications"]
+                self.assertEqual([a.status for a in listed], [status.value])
+
+    def test_all_shows_everything(self):
+        """FR08: choosing "All" shows every application."""
+        response = self.client.get(self.url, {"status": ""})
+        self.assertEqual(len(response.context["applications"]), 5)
+
+    def test_unknown_value_shows_everything(self):
+        """FR08: an unknown status value is treated as All."""
+        response = self.client.get(self.url, {"status": "bogus"})
+        self.assertEqual(len(response.context["applications"]), 5)
+
+    def test_selected_status_stays_selected(self):
+        """FR08: the chosen status stays selected after filtering."""
+        response = self.client.get(self.url, {"status": "interview"})
+        self.assertContains(response, '<option value="interview" selected>Interview</option>', html=True)
+
+    def test_no_match_message(self):
+        """FR08: when nothing matches, "No applications with this status" is shown."""
+        Application.objects.filter(status=Application.Status.OFFER).delete()
+        response = self.client.get(self.url, {"status": "offer"})
+        self.assertContains(response, "No applications with this status")
+        self.assertNotContains(response, "No applications yet")

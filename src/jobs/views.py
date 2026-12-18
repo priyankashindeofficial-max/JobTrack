@@ -12,6 +12,23 @@ class ApplicationListView(ListView):
     model = Application
     context_object_name = "applications"
 
+    def get_selected_status(self):
+        status = self.request.GET.get("status", "")
+        # An unknown value means "All", so a stale or edited URL never breaks the list.
+        return status if status in Application.Status.values else ""
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        status = self.get_selected_status()
+        return queryset.filter(status=status) if status else queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["status_choices"] = Application.Status.choices
+        context["selected_status"] = self.get_selected_status()
+        context["has_any_application"] = Application.objects.exists()
+        return context
+
 
 class ApplicationCreateView(SuccessMessageMixin, CreateView):
     model = Application
