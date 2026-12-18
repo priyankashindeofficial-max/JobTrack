@@ -326,6 +326,6 @@ Together they give a working local app. You can add, list, filter, edit and dele
 ## Task division
 
 - **Solo project:** all stories are owned and built by **Priyanka** (decision 2): 11 planned (30 SP), 10 delivered (28 SP) after FR10 was cut. There is no team split.
-- **Team rules adapted for one person:** each story still gets its own branch and pull request (decision 2). From Story 1.2 on, the branches are stacked (decision 43). Peer review is replaced by a self-review with `bmad-code-review` before merging (decision 3).
+- **Team rules adapted for one person:** each story still gets its own branch and pull request (decision 2). From Story 1.2 on, the branches are stacked (decision 43) and merged into `main` with one merge commit each (decision 46). Peer review is replaced by a self-review with `bmad-code-review` before merging (decision 3).
 - **AI as a coding assistant:** Claude Code is used as the coding assistant (decision 4), with the BMAD agents for planning (John, PM), architecture (Winston) and implementation help. The AI proposes code, tests and documents; Priyanka decides, reviews and merges every change, and is responsible for the result. Decisions are recorded in [decisions.md](decisions.md).
 - **Inside the app:** the Gemini API (FR09) is a feature of the app, not a development tool (decision 25).

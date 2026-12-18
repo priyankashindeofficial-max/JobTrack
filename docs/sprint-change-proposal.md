@@ -30,7 +30,7 @@ New total: **28 SP** (20 Must + 8 Bonus), down from 30 SP.
 
 ## 4. Process changes for the remaining time
 
-- **Stacked branches (decision 43).** Each story still has its own branch, `feature/...`, as named in [stories.md](stories.md). Each branch starts from the previous story's branch, so the stories can be built one after another without waiting for merges. Priyanka opens one pull request per branch on GitHub and merges them into `main` in story order.
+- **Stacked branches (decision 43).** Each story still has its own branch, `feature/...`, as named in [stories.md](stories.md). Each branch starts from the previous story's branch, so the stories can be built one after another without waiting for merges. The branches are merged into `main` in story order, with one merge commit each (decision 46).
 - **One consolidated review (decision 44).** Instead of a separate `bmad-code-review` for each story, the whole set of changes gets one AI review before submission. Its findings are recorded in [testing.md](testing.md).
 - **AI without a key (decision 45).** No Gemini key is available yet. FR09b is delivered as "implemented, needs key" and tested with mocked responses (as decision 18 already allows). If a key is added to `.env` before submission, one real call is recorded in [testing.md](testing.md).
 

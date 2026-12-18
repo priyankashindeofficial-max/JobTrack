@@ -39,7 +39,7 @@ This file records where AI output was **accepted**, **changed** or **rejected** 
 - John proposed keeping all Must items and the AI analyzer as the one bonus, and cutting FR10. This was recorded in the [sprint change proposal](sprint-change-proposal.md) and decisions 42–45.
 
 **Changed**
-- **Merging:** the AI tried to merge the setup branch straight into `main`. That was stopped, because merging is my decision. Instead, the stories were built on stacked branches, and I open and merge the pull requests myself (decision 43).
+- **Merging:** the AI tried to merge the setup branch straight into `main`. That was stopped, because merging is my decision. Instead, the stories were built on stacked branches (decision 43). At the end I asked for them to be merged into `main` in story order, with one merge commit each (decision 46).
 
 ### Stories 1.2–2.2: the application, tasks and AI analyzer (18 Dec, Amelia, bmad-agent-dev)
 
